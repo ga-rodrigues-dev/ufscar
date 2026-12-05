@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fichas para Defesa do TCC — Gabriel Rodrigues</title>
+<style>
+  :root { --bg: #0f172a; --card: #1e293b; --ink: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --border: #334155; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 17px; line-height: 1.55; background: var(--bg); color: var(--ink); max-width: 760px; margin-inline: auto; }
+  h1 { font-size: 1.55rem; margin: 0 0 8px; color: var(--accent); }
+  .sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 16px; }
+  .toc { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 20px; }
+  .toc ul { list-style: none; padding: 0; margin: 8px 0 0; }
+  .toc li { margin: 10px 0; }
+  .toc a { color: var(--ink); text-decoration: none; display: block; }
+  .badge { display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; background: #0c4a6e; color: #7dd3fc; padding: 2px 7px; border-radius: 999px; margin-right: 6px; vertical-align: middle; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 20px; page-break-before: always; }
+  .group-tag { font-size: 0.75rem; font-weight: 700; color: #7dd3fc; text-transform: uppercase; letter-spacing: 0.04em; }
+  .card-title { font-size: 1.25rem; font-weight: 700; color: #facc15; margin: 4px 0 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+  h2 { font-size: 1.1rem; color: var(--accent); margin: 14px 0 6px; }
+  h3 { font-size: 1.02rem; color: #a5f3fc; margin: 14px 0 6px; }
+  h4 { font-size: 0.96rem; color: #cbd5e1; margin: 10px 0 4px; }
+  p, li { margin: 6px 0; }
+  ul { padding-left: 20px; }
+  code { background: #0f172a; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #0f172a; padding: 10px; border-radius: 8px; overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
+  blockquote { border-left: 3px solid var(--accent); margin: 8px 0; padding: 4px 10px; color: var(--muted); }
+  .tbl-wrap { overflow-x: auto; margin: 10px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th, td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #0f172a; color: #7dd3fc; }
+  @media print {
+    :root { --bg: #ffffff; --card: #ffffff; --ink: #111827; --muted: #4b5563; --accent: #0369a1; --border: #d1d5db; }
+    body { font-size: 13pt; padding: 0; max-width: none; }
+    .card { border: none; padding: 0; }
+    .card-title { color: #0f172a; }
+    h3 { color: #0369a1; }
+    .badge { background: #e0f2fe; color: #0369a1; }
+    th { background: #f3f4f6; color: #111827; }
+    code, pre { background: #f3f4f6; }
+  }
+</style>
+</head>
+<body>
+  <h1>Fichas de Revisão — Defesa do TCC</h1>
+  <div class="sub">Gabriel Rodrigues da Silva · UFSCar · 05/12/2026 (ordenado por prioridade para os slides e arguição)</div>
+  <nav class="toc">
+    <strong>Sumário rápido</strong>
+    <ul><li><a href="#doc-1"><span class="badge">PRIORIDADE 1 — Nos slides</span> 1. Silva et al. (2024) — Slide 4 (283/608) + Avaliação</a></li><li><a href="#doc-2"><span class="badge">PRIORIDADE 1 — Nos slides</span> 2. Durieux et al. (2020) — Slide 5 (46,77% e 16h→48h)</a></li><li><a href="#doc-3"><span class="badge">PRIORIDADE 1 — Nos slides</span> 3. Ahlgren et al. (2021) — Slide 6 (Avaliada: snapshot)</a></li><li><a href="#doc-4"><span class="badge">PRIORIDADE 1 — Nos slides</span> 4. Xiao et al. (2026) — Slide 6 (Recomendada) + OpenStack</a></li><li><a href="#doc-5"><span class="badge">PRIORIDADE 2 — Arguição</span> 5. Parry et al. (2022) — Slide 6 (Observada) + Survey</a></li><li><a href="#doc-6"><span class="badge">PRIORIDADE 2 — Arguição</span> 6. Leinen et al. (2024) — Contraponto CPU (25% vs 34%)</a></li><li><a href="#doc-7"><span class="badge">PRIORIDADE 3 — Demais avaliadas + SAP</span> 7. Henderson et al. (2023) — Google (Avaliada)</a></li><li><a href="#doc-8"><span class="badge">PRIORIDADE 3 — Demais avaliadas + SAP</span> 8. Hashemi et al. (2026) — GitHub Actions (Avaliada)</a></li><li><a href="#doc-9"><span class="badge">PRIORIDADE 3 — Demais avaliadas + SAP</span> 9. Kumar (2026) — Selenium/K8s (Avaliada)</a></li><li><a href="#doc-10"><span class="badge">PRIORIDADE 3 — Demais avaliadas + SAP</span> 10. Berndt et al. (2024) — SAP HANA (500 h/dia)</a></li><li><a href="#doc-11"><span class="badge">BÔNUS — Protocolo</span> 11. Protocolo da Revisão Sistemática</a></li></ul>
+  </nav>
+  
+    <section id="doc-1" class="card">
+      <div class="group-tag">PRIORIDADE 1 — Nos slides</div>
+      <div class="card-title">1. Silva et al. (2024) — Slide 4 (283/608) + Avaliação</div>
+      <h2>055 — Silva et al. (2024), <em>The Effects of Computational Resources on Flaky Tests</em></h2>
+<h3>1. Referência</h3>
+<ul>
+<li><strong>Autores:</strong> Denini Silva, Martin Gruber, Satyajit Gokhale, Ellen Arteca, Alexi Turcotte, Marcelo d&#x27;Amorim, Wing Lam, Stefan Winter, Jonathan Bell.</li>
+<li><strong>Ano / veículo:</strong> 2024, <em>IEEE Transactions on Software Engineering</em>.</li>
+<li><strong>DOI:</strong> 10.1109/tse.2024.3462251 (registro da triagem; não consta no arquivo).</li>
+<li><strong>Versão lida:</strong> arXiv:2310.12132v1, de 18/10/2023, com a nota &quot;submitted to the IEEE for possible publication&quot; (p1). Arquivo <code>textos-completos/055.txt</code>, 13 p. e mais as referências. Título e autores conferem.</li>
+<li><strong>Atenção:</strong> é a versão <strong>anterior</strong> à publicada na TSE (2024); números e seções podem ter mudado.</li>
+</ul>
+<h3>2. Decisão na leitura completa</h3>
+<p><strong>Incluído — IN1 e IN2.</strong> O estudo identifica a (in)disponibilidade de recursos computacionais como fator causal da intermitência (46,5% dos testes intermitentes são RAFTs). Também avalia o provisionamento de recursos como mitigação, com custo e confiabilidade de builds em configurações AWS, e relata a adoção pelos desenvolvedores. O CI é explícito na motivação, na RQ3 e na seção V-D. Ressalva: os experimentos foram feitos num cluster próprio (VMware, Docker e Slurm), não em pipelines reais de CI.</p>
+<h3>3. Avaliação de qualidade</h3>
+<div class="tbl-wrap"><table><thead><tr><th>Item</th><th>Nota</th><th>Justificativa</th></tr></thead><tbody>
+<tr><td>QA1</td><td>1</td><td>RQ1–RQ4 com justificativa (p4–p5).</td></tr>
+<tr><td>QA2</td><td>1</td><td>Projetos, configurações (Tabelas I e II), 300 execuções, qui-quadrado com Benjamini-Hochberg; artefato público (p2–p6).</td></tr>
+<tr><td>QA3</td><td>1</td><td>52 projetos e linguagens listados (Tabela III); análise dos serviços de CI (p11–p12).</td></tr>
+<tr><td>QA4</td><td>1</td><td>Tabela III e figuras sustentam os resumos. Há pequenas divergências entre texto e Tabela III em RQ2.1 (ver §7).</td></tr>
+<tr><td>QA5</td><td>1</td><td>Validade de construto, interna e externa (p12).</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>5/5</strong></td><td></td></tr>
+</tbody></table></div>
+<h3>4. Contexto</h3>
+<ul>
+<li><strong>Projetos:</strong> 52 projetos de código aberto (p3):</li>
+<li>30 em Java (dos datasets FlakeFlagger e de Lam et al.);</li>
+<li>12 em Python (de Parry et al.);</li>
+<li>10 em JavaScript (testes com Mocha/Jest).</li>
+<li><strong>Infraestrutura:</strong> VMs com 4 CPUs e 16 GiB de RAM, restrições via Docker e Wondershaper, orquestração com Slurm (p4).</li>
+<li><strong>Configurações:</strong> 27 no total (p1): 16 na Fase I (baseline mais 15 de <em>throttling</em>, Tabela I) e 12 da AWS Fargate na Fase II (Tabela II).</li>
+<li><strong>Como o CI é abordado:</strong> como motivação e implicação: &quot;Particularly when tests run in continuous integration environments, the tests may be competing for access to limited computational resources&quot; (p1). A RQ3 é enquadrada como &quot;a typical usage of continuous integration&quot; (p5). A seção V-D compara runners de CI (GitHub Actions, GitLab CI, CircleCI e outros; p11–p12).</li>
+</ul>
+<h3>5. Definição de teste intermitente adotada</h3>
+<ul>
+<li><strong>Teste intermitente:</strong> &quot;tests that can pass and fail in repeated executions without changes to the test code or the code under test&quot; (p1).</li>
+<li><strong>RAFT:</strong> &quot;a flaky test that has a statistically different failure rate when resources are constrained compared to an unconstrained test execution&quot; (p5).</li>
+</ul>
+<h3>6. Método e amostra</h3>
+<p>Experimento controlado em duas fases, com cada projeto executado 300 vezes por configuração (p4):</p>
+<ul>
+<li><strong>Fase I:</strong> <em>throttling</em> isolado e combinado de CPU, memória, disco e rede.</li>
+<li><strong>Fase II:</strong> configurações reais da AWS, com análise de custo.</li>
+</ul>
+<p>Um teste é classificado como RAFT por qui-quadrado de Pearson, p &lt; 0,05, com ajuste de Benjamini-Hochberg (p5). Para avaliar a adoção, foram abertas issues em 14 projetos Java (p10).</p>
+<h3>7. Causas identificadas</h3>
+<ul>
+<li><strong>Escassez de recursos computacionais (RAFT):</strong> 283 de 608 testes intermitentes, ou 46,5% (p6). Trecho: &quot;Of all flaky tests detected in our study, we find that 46.5%(=283/608) of them are RAFTs&quot; (p6). Na baseline havia 86 intermitentes, e 15 dos 52 projetos não tinham RAFT (p6).</li>
+<li><strong>CPU, o recurso mais influente:</strong> &quot;CPU starvation is the most significant and ubiquitous factor for increasing test failures, while memory throttling may also be impactful&quot; (p8). Falhas por recurso, segundo o texto da p8:</li>
+</ul>
+<div class="tbl-wrap"><table><thead><tr><th>Linguagem</th><th>CPU</th><th>Memória</th><th>Disco</th><th>Rede</th></tr></thead><tbody>
+<tr><td>Java</td><td>82</td><td>10</td><td>1</td><td>1</td></tr>
+<tr><td>JavaScript</td><td>28</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>Python</td><td>2</td><td>54</td><td>13</td><td>0</td></tr>
+</tbody></table></div>
+<p>Em Python o padrão vem quase todo do setuptools. A Tabela III (p7) traz valores ligeiramente diferentes, por exemplo Java (C) = 79.</p>
+<ul>
+<li><strong>Limiar prático:</strong> &quot;RAFTs are more likely to occur when the available CPU is less than 1 core and memory is less than 1GiB&quot; (p2).</li>
+<li><strong>Mecanismos subjacentes</strong> (citados da literatura, não medidos aqui): &quot;the (un-)availability of resources can trigger nondeterministic behavior associated with different causes of flakiness [22], e.g., ASYNC WAIT or CONCURRENCY&quot; (p1).</li>
+<li><strong>Sensibilidade:</strong> a maioria dos RAFTs é pouco afetada, com aumento de falhas abaixo de 25x (p6). Só 24 dos 283 se manifestaram em uma única configuração (p8).</li>
+<li><strong>Excesso de recursos</strong> (caso Java-Websocket): o teste falha 14/300 na baseline, cai até 4/300 com menos recursos e chega a 69/300 com recursos muito restritos (p11).</li>
+<li><strong>Aleatoriedade baseada em tempo (não-RAFT):</strong> &quot;the tests use time-based random number generation&quot; (p11), com 8/300 falhas na baseline.</li>
+</ul>
+<h3>8. Estratégias de mitigação</h3>
+<p>1. <strong>Provisionar recursos adequados / escolher a configuração do runner</strong></p>
+<ul>
+<li><strong>Status:</strong> avaliada (RQ3).</li>
+<li><strong>Causas tratadas:</strong> RAFTs.</li>
+<li><strong>Resultados:</strong> &quot;CPU 0.5 and RAM 2GiB&quot; foi a configuração mais custo-efetiva e, junto com &quot;CPU 2 and RAM 4GiB&quot;, a mais confiável (p9). Porém &quot;The most cost-effective configuration to prevent RAFTs largely depends on the project&quot; (p9). Escalar recursos além de certo ponto &quot;yields no statistically significant improvements&quot; (p2).</li>
+<li><strong>Trade-off:</strong> configurações baratas são mais lentas e podem custar mais por build (p9). Instâncias <em>spot</em> podem ser interrompidas (p4).</li>
+</ul>
+<p>2. <strong>Documentar requisitos mínimos de recursos para rodar os testes</strong></p>
+<ul>
+<li><strong>Status:</strong> observada na prática (intervenção com desenvolvedores).</li>
+<li><strong>Resultados:</strong> 14 projetos contatados, 6 responderam; 4 melhoraram o projeto e 2 preferiram corrigir os testes (p11).</li>
+</ul>
+<p>3. <strong>Teste-sentinela que falha se o ambiente for insuficiente</strong></p>
+<ul>
+<li><strong>Status:</strong> observada; criado por um desenvolvedor do delight-nashorn-sandbox.</li>
+<li><strong>Evidência:</strong> &quot;created a new test that failed if system specifications were not adequate&quot; (p10).</li>
+</ul>
+<p>4. <strong>Corrigir o teste</strong> (remover asserção não confiável, asserções mais robustas)</p>
+<ul>
+<li><strong>Status:</strong> observada. PR aceito no Java-Websocket (p11); elasticjob &quot;fixed the flakiness by using more robust assertions&quot; (p10).</li>
+</ul>
+<p>5. <strong>Runners de CI auto-hospedados com autoescalonamento e dimensionamento correto</strong></p>
+<ul>
+<li><strong>Status:</strong> apenas recomendada, com base em análise de preços.</li>
+<li><strong>Evidência:</strong> 0,5 CPU / 2 GiB na AWS custa US$ 0,008739/h; o GitHub Actions cobraria &quot;about 55 times as much&quot; (p12).</li>
+</ul>
+<p>6. <strong>Ignorar execuções com recursos insuficientes</strong></p>
+<ul>
+<li><strong>Status:</strong> apenas sugerida como pesquisa futura (p13).</li>
+</ul>
+<p>Observação: reduzir recursos para <strong>detectar</strong> RAFTs (RQ4) é estratégia de detecção, não de mitigação.</p>
+<h3>9. Limitações relatadas pelos autores</h3>
+<ul>
+<li><strong>Construto:</strong> a classificação como intermitente depende de execuções repetidas. O cgroups aplica uma restrição uniforme que não reproduz carga dinâmica, e os resultados da Fase II podem ser otimistas (p12).</li>
+<li><strong>Interna:</strong> 300 execuções não captam testes muito raros. Há múltiplas comparações, mitigadas com Benjamini-Hochberg (p12).</li>
+<li><strong>Externa:</strong> resultados restritos aos 52 projetos; a prevalência e a &quot;melhor&quot; configuração não se generalizam (p12).</li>
+</ul>
+<h3>10. Observações para a síntese</h3>
+<ul>
+<li>É o estudo mais <strong>quantitativo e controlado</strong> sobre recursos do ambiente como causa (46,5% são RAFTs) e liga <strong>causa e mitigação</strong>: o mesmo parâmetro (recursos) previne ou expõe falhas.</li>
+<li>Traz uma mitigação <strong>de infraestrutura e custo</strong> (dimensionar runners de CI), complementar às correções no código.</li>
+<li>O <em>feedback</em> dos desenvolvedores mostra <strong>resistência</strong> a mitigar via especificação: muitos preferem corrigir o teste.</li>
+<li>A ressalva de <strong>validade ecológica</strong> é importante: o CI é simulado ou analisado por preços, não observado em pipelines reais.</li>
+</ul>
+    </section>
+    
+    <section id="doc-2" class="card">
+      <div class="group-tag">PRIORIDADE 1 — Nos slides</div>
+      <div class="card-title">2. Durieux et al. (2020) — Slide 5 (46,77% e 16h→48h)</div>
+      <h2>017 — Durieux et al. (2020): Restarted and Flaky Builds on Travis CI</h2>
+<h3>1. Referência</h3>
+<ul>
+<li>Durieux, T.; Le Goues, C.; Hilton, M.; Abreu, R. (2020). <em>Empirical Study of Restarted and Flaky Builds on Travis CI</em>. MSR &#x27;20 (17th International Conference on Mining Software Repositories). DOI: 10.1145/3379597.3387460 (consta na p1).</li>
+<li>Versão lida: arXiv:2003.11772v2 (18 jul. 2021), <code>textos-completos/017.txt</code>. Título e autores conferem com o registro esperado.</li>
+</ul>
+<h3>2. Decisão na leitura completa</h3>
+<p><strong>Incluído — IN2</strong> (IN1 apenas parcial). O estudo mede empiricamente, no Travis CI, a prática de reiniciar builds (rerun manual) e seu resultado por tipo de falha, incluindo falhas de teste, além dos custos para o fluxo de trabalho. As causas são caracterizadas no nível do <strong>build</strong> (falha de teste, limitações do Travis, rede), sem decompor as causas dos testes intermitentes em si.</p>
+<h3>3. Avaliação de qualidade</h3>
+<div class="tbl-wrap"><table><thead><tr><th>QA</th><th>Nota</th><th>Justificativa</th></tr></thead><tbody>
+<tr><td>QA1</td><td>1</td><td>Quatro RQs explícitas (p3).</td></tr>
+<tr><td>QA2</td><td>1</td><td>Infraestrutura TravisListener, período e procedimento de detecção descritos; código e dados no Zenodo (p3–p4, p9–p10).</td></tr>
+<tr><td>QA3</td><td>1</td><td>Travis CI, 171.057 repositórios, 34 linguagens, OSS (p2, p4).</td></tr>
+<tr><td>QA4</td><td>0,5</td><td>Resultados apoiados em tabelas/figuras, mas há inconsistências numéricas (ver seção 10) e a atribuição de causas cobre só 19.730 builds (p7).</td></tr>
+<tr><td>QA5</td><td>1</td><td>Seção de ameaças interna, externa e de replicabilidade (p9).</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>4,5</strong></td><td></td></tr>
+</tbody></table></div>
+<h3>4. Contexto</h3>
+<ul>
+<li>OSS no GitHub, serviço Travis CI; 3.286.773 builds, 9.215.866 jobs, 171.057 repositórios coletados ao vivo entre 08/10/2019 e 19/12/2019 (p4–p5, Tabela 1); histórico completo de 75.139.295 builds (p2).</li>
+<li>56.522 builds reiniciados (1,72%), 22.345 repositórios (p4–p5, Tabela 2).</li>
+<li>Linguagens: as 34 suportadas pelo Travis; análise das 10 mais frequentes (p6).</li>
+<li>Tipos de teste: não relatado.</li>
+<li>CI é o objeto central: builds, jobs, reinício pelo botão do Travis.</li>
+</ul>
+<h3>5. Definição adotada</h3>
+<ul>
+<li>&quot;A build whose output changes after a restart is referred to as a flaky build&quot; (p1). Não há definição própria de <em>flaky test</em>; testes intermitentes são tratados como &quot;one contributor to flaky builds&quot; (p1).</li>
+</ul>
+<h3>6. Método e amostra</h3>
+<p>Mineração de repositórios com coleta ao vivo (TravisListener): comparação periódica do timestamp de início para detectar reinícios; extração de motivos de falha nos logs com 93 expressões regulares (p3–p4, p7); análise manual de uma amostra de builds aprovados reiniciados (p7); análise de tempo até o reinício e do tempo de merge de PRs (p8).</p>
+<h3>7. Causas identificadas</h3>
+<p>Causas de falha em builds reiniciados (Figura 9, p8; contagem em jobs reiniciados):</p>
+<ul>
+<li><strong>Falhas de teste</strong> (8.384), a mais frequente: &quot;We observe that the most frequent cause of build failure is test failure.&quot; (p7). Dessas, 4.586 passaram após o reinício (p7).</li>
+<li><strong>Limitações do Travis CI</strong> (5.268), como timeout de execução ou ausência de log por 10 minutos: &quot;followed by failures related to the Travis CI environment, i.e., a build timeout, or no log output for 10 minutes&quot; (p7).</li>
+<li><strong>Erro na instalação de dependências</strong> (3.089), &quot;No Gemfile found&quot; (875), <strong>conexão expirada</strong> (722), biblioteca ausente (673), falha de clone (596), erro de compilação (556), módulo não encontrado (376) (p8).</li>
+<li>Rede: &quot;followed by causes related to network issues, e.g., connection timeout&quot; (p9).</li>
+<li>Fatores de projeto: projetos com reinícios têm menor taxa de sucesso, mais builds, builds mais longos e mais popularidade (p6). Taxa de reinício: C++ 2,82%; JavaScript 1,02% (p6).</li>
+</ul>
+<h3>8. Estratégias de mitigação</h3>
+<p>1. <strong>Reinício manual do build (rerun)</strong>: contenção que não aborda nenhuma causa específica; <strong>observada na prática e avaliada observacionalmente</strong>.</p>
+<ul>
+<li>Resultados: &quot;46.77% of the failing/errored builds pass post-restart&quot; (p4–p5); 0,80% de todos os builds são <em>flaky</em> (limite inferior, p5).</li>
+<li>A taxa de sucesso é menor quando a falha é de teste: &quot;builds that are restarted in response to test failures have a lower restart success rate&quot; (p7).</li>
+<li>Custos: 42,01% dos reinícios ocorrem em menos de 30 min e 63,01% em até 2 h, o que indica interrupção do desenvolvedor (p8). PRs com build reiniciado têm mediana de merge de 48h, contra 16h em projetos com reinícios e 4h em projetos sem reinícios (p8). Só membros, colaboradores ou donos podem reiniciar: &quot;A contributor therefore needs someone else to restart the build for them&quot; (p8).</li>
+</ul>
+<p>2. <strong>Reinício automático seletivo por tipo de falha</strong>: indicado para falhas de dependência, rede ou limitações do Travis; <strong>apenas recomendado</strong>.</p>
+<ul>
+<li>Evidência: &quot;more than 78% of successful restart for the Error install dependencies failure type. This type of failure could, therefore, be automatically restarted&quot; (p7).</li>
+<li>Trade-off: &quot;there is a trade-off to balance reliability and cost in terms of execution cost and feedback delay&quot; (p9). Para testes intermitentes: &quot;detecting test flakiness requires platform specific techniques that require additional instrumentation and execution&quot; (p9).</li>
+</ul>
+<h3>9. Limitações relatadas</h3>
+<ul>
+<li>Quedas de servidor e de disco pausaram a coleta por semanas (p9).</li>
+<li>As expressões regulares podem omitir causas (p9).</li>
+<li>Só OSS, sem generalização para software proprietário (p9).</li>
+<li>Não detecta reinícios muito rápidos nem posteriores a 30 dias, por isso é um limite inferior (p4).</li>
+<li>O reinício de builds que já passavam (17,17%) ficou sem explicação (p7).</li>
+</ul>
+<h3>10. Observações para a síntese</h3>
+<ul>
+<li>Única evidência em larga escala sobre o <strong>custo e o rendimento do rerun manual</strong> em CI: quase metade dos builds reiniciados muda de estado, e o merge de PRs fica 3× mais lento.</li>
+<li>Mostra que o rerun é menos eficaz para falhas de teste do que para falhas de infraestrutura, o que sustenta reruns automáticos seletivos por categoria.</li>
+<li>Unidade de análise é o build, não o teste, por isso as causas não são comparáveis diretamente às taxonomias de <em>flaky tests</em>.</li>
+<li>Inconsistências a citar com cuidado: 54,42% (p1) vs 53,42% (p2) de reinícios em até 1 h; &quot;171,057 repositories have at least one restarted build&quot; (p5) contradiz a Tabela 2 (22.345); &quot;13.06% of the restarted builds are passing&quot; (p10) vs 17,17% (p7).</li>
+</ul>
+    </section>
+    
+    <section id="doc-3" class="card">
+      <div class="group-tag">PRIORIDADE 1 — Nos slides</div>
+      <div class="card-title">3. Ahlgren et al. (2021) — Slide 6 (Avaliada: snapshot)</div>
+      <h2>026 — Ahlgren et al. (2021): MIA, testes metamórficos em escala no Facebook</h2>
+<h3>1. Referência</h3>
+<ul>
+<li>Ahlgren, J.; Berezin, M. E.; Bojarczuk, K.; Dulskyte, E.; Dvortsova, I.; George, J.; Gucevska, N.; Harman, M.; Lomeli, M.; Meijer, E.; Sapora, S.; Spahr-Summers, J. (2021). <em>Testing Web Enabled Simulation at Scale Using Metamorphic Testing</em>. ICSE-SEIP 2021.</li>
+<li>DOI: 10.1109/ICSE-SEIP52600.2021.00023. O DOI vem do registro de triagem, não do arquivo lido.</li>
+<li>Versão lida: versão do repositório da UCL, <code>textos-completos/026.txt</code>. Título e autores conferem (p1). O arquivo não indica a versão (aceita ou publicada).</li>
+</ul>
+<h3>2. Decisão na leitura completa</h3>
+<p><strong>Incluído — IN1 e IN2.</strong> Relato industrial com dados que aponta três causas de intermitência no sistema WW e avalia, no CI do Facebook (modo contínuo e por diff), uma estratégia de mitigação: o modo de simulação <strong>offline</strong>. A estratégia é comparada ao modo online em execuções repetidas (Tabela II). A evidência sobre as causas, porém, é descritiva e não foi medida.</p>
+<h3>3. Avaliação de qualidade</h3>
+<div class="tbl-wrap"><table><thead><tr><th>QA</th><th>Nota</th><th>Justificativa</th></tr></thead><tbody>
+<tr><td>QA1</td><td>0,5</td><td>Contribuições declaradas (p2), sem questões de pesquisa.</td></tr>
+<tr><td>QA2</td><td>0,5</td><td>Experimento de intermitência descrito (três execuções, de hora em hora, por 3 dias e 9 h; p7); identificação das causas sem método.</td></tr>
+<tr><td>QA3</td><td>0,5</td><td>Facebook, WW, CI por diff e contínuo, mais de 40 testes metamórficos (p1, p4–p5); linguagens não relatadas.</td></tr>
+<tr><td>QA4</td><td>0,5</td><td>A Tabela II sustenta a redução offline vs online; as causas são afirmadas sem dados; a amostra é pequena (16 configurações de teste).</td></tr>
+<tr><td>QA5</td><td>0,5</td><td>Não há seção de ameaças; há limitações do modo offline e problemas em aberto (p7, p9).</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>2,5</strong></td><td></td></tr>
+</tbody></table></div>
+<h3>4. Contexto</h3>
+<ul>
+<li>Indústria (Facebook): WW, simulação sobre a infraestrutura real, com &quot;hundreds of millions of lines of code&quot; (p1). MIA foi implantado em 2020 &quot;as part of Facebook&#x27;s continuous integration system&quot; (p1).</li>
+<li>Dois modos (p4–p5, p7): contínuo (dashboard e alertas on-call, a cada 6 h) e por diff (bot que comenta no code review).</li>
+<li>Testes metamórficos, de regressão e ponta a ponta (p5). Linguagens: não relatado.</li>
+</ul>
+<h3>5. Definição adotada</h3>
+<ul>
+<li>Operacional: &quot;The outcome is deemed to be flaky if the test outcome differs on any of the three executions.&quot; (p7).</li>
+<li>Conceitual: &quot;Non-determinism leads to test flakiness.&quot; (p4).</li>
+</ul>
+<h3>6. Método e amostra</h3>
+<p>Relato de experiência de implantação com medição quantitativa. Cada configuração de teste da Tabela II (8 testes, nos modos online e offline) foi executada três vezes em sequência, de hora em hora, durante 3 dias e 9 h, totalizando 1.308 execuções (p7–p8). O tempo das suítes foi medido em setembro de 2020 (p7).</p>
+<h3>7. Causas identificadas</h3>
+<p>Identificadas pela experiência dos autores, sem números por causa (p4):</p>
+<ul>
+<li><strong>Mudança de estado do mundo real</strong>: &quot;the Facebook social graph continually changes, as over 2 billion users interact with it&quot; (p4).</li>
+<li><strong>Não determinismo inerente da infraestrutura</strong>: &quot;all of the software engineering features known to engender test flakiness, such as asynchronous IO, context sensitive optimisation, and order dependencies&quot; (p4).</li>
+<li><strong>Amostragem da simulação</strong> (personas e aleatoriedade): &quot;Differences in bot behaviour are also possible due to different bot personas.&quot; (p4).</li>
+<li><strong>Falhas de infraestrutura</strong> (sinal &quot;broken&quot;): &quot;test timeouts, particularly with online mode&quot; e &quot;lack of availability of virtual machines&quot; (p4).</li>
+<li><strong>Dependência de ordem</strong> (testes assíncronos) (p3).</li>
+</ul>
+<h3>8. Estratégias de mitigação</h3>
+<p>1. <strong>Modo offline</strong> (subgrafo pré-computado). Aborda a mudança de estado do mundo real e o não determinismo da infraestrutura. <strong>Avaliada no estudo.</strong></p>
+<ul>
+<li>&quot;Offline mode uses a pre–computed subgraph; a snapshot of the real world at a point in time and therefore it is immune to state changes&quot; (p4).</li>
+<li>Resultados (Tabela II, p8): 36 execuções intermitentes, todas online (3% de todas as execuções; 6% das online); 4 testes intermitentes, todos online (50% dos testes online); 0 no modo offline. O resumo descreve: &quot;reduces test flakiness from approximately 50% (of all online tests) to 0% (offline)&quot; (p1).</li>
+<li>O modo offline é &quot;an order of magnitude faster&quot; (p7), e a suíte termina em até 20 min (p7).</li>
+<li>Trade-offs: &quot;no guarantee that Offline mode captures all of the bugs that can occur in online mode&quot; (p7); custo de pré-computação ainda não quantificado (p4, p9); diferença inesperada entre online e offline no teste de persona, ainda em investigação (p7).</li>
+</ul>
+<p>2. <strong>Captura e replay iterativo</strong>. Aborda o não determinismo no modo online. <strong>Descrita, sem avaliação isolada</strong>: &quot;Iterative capture–replay avoids the test flakiness problem by continually updating the metamorphic relation&quot; (p2).</p>
+<p>3. <strong>Controle da semente pseudoaleatória</strong>. Aborda a amostragem da simulação. <strong>Aplicada, sem avaliação isolada</strong>: &quot;require that the bot persona is determined entirely by the simulation run&#x27;s pseudo random number generation seed&quot; (p4).</p>
+<p>4. <strong>Detecção automática de dependência de ordem</strong>, com testes dependentes executados em sequência. Aborda a dependência de ordem. <strong>Aplicada</strong>: &quot;MIA automatically detects test order dependence and runs order dependent tests sequentially&quot; (p3).</p>
+<p>5. <strong>Retries e marcação como &quot;broken&quot;</strong> para falhas de infraestrutura, com teste de resiliência ao estilo Chaos Monkey. <strong>Observada na prática</strong>: &quot;MIA uses standard engineering techniques such as retries and ultimately marks the test as broken so that this signal is not confused with failure&quot; (p4).</p>
+<p>6. <strong>Relações metamórficas estatísticas</strong>. <strong>Apenas sugerida</strong>: &quot;points to the possibility of also using statistical properties to overcome flakiness&quot; (p7).</p>
+<h3>9. Limitações relatadas</h3>
+<ul>
+<li>O modo offline não substitui o online, em que a intermitência reaparece (p7); o custo-benefício da pré-computação é desconhecido (p9).</li>
+<li>&quot;it remains sensible to assume that all tests are essentially flaky&quot; (p9).</li>
+<li>Não há seção formal de ameaças à validade.</li>
+</ul>
+<h3>10. Observações para a síntese</h3>
+<ul>
+<li>É a única avaliação, entre os cinco estudos, de mitigação <strong>arquitetural/ambiental</strong> (congelar o estado externo com snapshot) com antes e depois quantificado em CI industrial.</li>
+<li>As causas ligadas a simulação e a um grafo social vivo são específicas do domínio; generalizam-se como &quot;dependência de estado externo mutável&quot;.</li>
+<li>Separa falhas de infraestrutura (&quot;broken&quot;) de falhas de teste, uma prática de contenção relevante para CI.</li>
+<li>Evidência frágil: um período de 3 dias, 16 configurações e nenhuma análise estatística.</li>
+</ul>
+    </section>
+    
+    <section id="doc-4" class="card">
+      <div class="group-tag">PRIORIDADE 1 — Nos slides</div>
+      <div class="card-title">4. Xiao et al. (2026) — Slide 6 (Recomendada) + OpenStack</div>
+      <h2>118 — Extração (leitura completa)</h2>
+<p>Citações transcritas de <code>textos-completos/118.txt</code>. Os espaços perdidos na extração foram restaurados. &quot;pN&quot; indica a página no <code>.txt</code>.</p>
+<h3>1. Referência</h3>
+<ul>
+<li><strong>Autores (como impressos):</strong> Tao Xiao, Dong Wang, Shane McIntosh, Hideaki Hata, Yasutaka Kamei (p1).</li>
+<li><strong>Título:</strong> <em>Cross-Project Flakiness: A Case Study of the OpenStack Ecosystem</em>, 2026.</li>
+<li><strong>Veículo:</strong> IEEE Transactions on Software Engineering. DOI: 10.1109/tse.2026.3685588, obtido dos metadados do OpenAlex; o DOI não aparece impresso no texto.</li>
+<li><strong>Versão lida:</strong> arXiv:2602.09311v2 (28 mai. 2026), com cabeçalho genérico de template IEEE. O título e os autores conferem com o esperado. O OpenAlex grafa &quot;Dan Wang&quot;.</li>
+</ul>
+<h3>2. Decisão na leitura completa</h3>
+<p><strong>Incluído (IN1).</strong></p>
+<ul>
+<li><strong>Por que atende ao IN1:</strong> é um estudo empírico primário sobre testes intermitentes no Zuul CI do OpenStack. A RQ3 identifica causas de intermitência inconsistente codificando logs de CI, comentários de revisão e bug reports.</li>
+<li><strong>IN2 parcial:</strong> as mitigações aparecem apenas como práticas observadas ou recomendações, sem avaliação.</li>
+<li><strong>Exclusão:</strong> nenhum CE se aplica.</li>
+</ul>
+<h3>3. Avaliação de qualidade</h3>
+<div class="tbl-wrap"><table><thead><tr><th>Item</th><th>Nota</th><th>Justificativa</th></tr></thead><tbody>
+<tr><td>QA1</td><td>1</td><td>RQ1–RQ3 explícitas, com motivação (p1–p2).</td></tr>
+<tr><td>QA2</td><td>1</td><td>Descreve a coleta via API Gerrit, a regex (no pacote de replicação), o critério de saturação e o kappa de 0,726 (p4, p7–p8).</td></tr>
+<tr><td>QA3</td><td>1</td><td>Descreve ecossistema, período, volumes, escopos de teste e Zuul CI (Tabelas I–II, p2–p4).</td></tr>
+<tr><td>QA4</td><td>0,5</td><td>Os achados se apoiam em tabelas, mas há três problemas. (1) A série de 2020–2024 (p5) não bate com o período de coleta (jun/2023–jun/2024). (2) Todo teste que falha num build intermitente é tratado como intermitente (p5). (3) &quot;nearly twice&quot; corresponde a 18.353/11.558 ≈ 1,6.</td></tr>
+<tr><td>QA5</td><td>1</td><td>Discute ameaças de construto, conteúdo, internas e externas, e faz replicação no ecossistema Zuul (p11–p12).</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>4,5</strong></td><td></td></tr>
+</tbody></table></div>
+<h3>4. Contexto</h3>
+<ul>
+<li><strong>Ecossistema:</strong> OpenStack, OSS com apoio industrial.</li>
+<li><strong>Amostra:</strong> 649 projetos, 29.175 revisões, 73.707 <em>patch sets</em> e 139.768 comentários do Zuul, de jun/2023 a jun/2024 (Tabela I, p4).</li>
+<li><strong>Builds e testes intermitentes:</strong> 29.911 builds intermitentes em 1.651 jobs e 400 projetos (p4). Resultados de teste foram obtidos para 3.369 builds, somando 11.506 testes intermitentes e 57.124 instâncias (p5).</li>
+<li><strong>Linguagem:</strong> não relatada explicitamente.</li>
+<li><strong>Tipos de teste com intermitência (Tabela II, p6):</strong> unitário 7.202, API 1.285, funcional 1.230, gestão de recursos 636, cenário 383, <em>full stack</em> 85.</li>
+<li><strong>CI:</strong> Zuul integrado ao Gerrit, com pipelines <em>check</em> e <em>gate</em>, comando <em>recheck</em> e jobs herdados entre projetos (p2–p3). A CI é ao mesmo tempo a fonte dos dados e o objeto do estudo.</li>
+</ul>
+<h3>5. Definição de teste intermitente adotada</h3>
+<ul>
+<li>&quot;Flakiness arises when a test produces both passing and failing results when re-executed under identical conditions.&quot; (p1)</li>
+<li>Operacionalização: &quot;pairs of build invocations, which are repeated for the same patch set and have successful and failing outcomes&quot; (p4).</li>
+</ul>
+<h3>6. Método e amostra</h3>
+<ul>
+<li><strong>RQ1–RQ2:</strong> análise quantitativa com pelo menos 200 builds por job e quatro níveis de intermitência (p4, p6).</li>
+<li><strong>RQ3:</strong> codificação aberta e <em>card sorting</em> de 110 dos 1.105 testes inconsistentes. Esses 110 testes somam 671 execuções e cobrem 62% dos projetos afetados (p7–p8).</li>
+<li><strong>Estatística:</strong> Mann-Whitney com delta de Cliff (p9).</li>
+<li><strong>Questionário:</strong> 15 respostas válidas, de 833 desenvolvedores contatados (p10).</li>
+</ul>
+<h3>7. Causas identificadas</h3>
+<p>Tabela III (p8), com 110 testes codificados; um teste pode receber mais de um rótulo.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Causa</th><th>n</th><th>Pág.</th><th>Citação</th></tr></thead><tbody>
+<tr><td>Eventos (89%, p2)</td><td>98</td><td>p8</td><td>&quot;caused by external or transient events impacting the stability of tests across different projects&quot;</td></tr>
+<tr><td>Dependências (21%, p2)</td><td>23</td><td>p8–p9</td><td>&quot;dependencies on external components or project transitions ... due to versioning, updates, or reliance on specific branches&quot;</td></tr>
+<tr><td>Configuração (21%, p2)</td><td>23</td><td>p8–p9</td><td>&quot;configuration issues within the testing environment or infrastructure&quot;</td></tr>
+<tr><td>Outro</td><td>1</td><td>p8</td><td>&quot;unordered collection comparison in the assertEqual function&quot;</td></tr>
+</tbody></table></div>
+<p>Subcategorias (p8):</p>
+<ul>
+<li><strong>Eventos:</strong> backend fora do ar 25, recurso temporariamente indisponível 21, correções de job de curto prazo 17, rede 14, job instável num período 13, conflitos de leitura simultânea 8.</li>
+<li><strong>Dependências:</strong> <em>bump</em> de versão 17; as outras três subcategorias têm 2 casos cada.</li>
+<li><strong>Configuração:</strong> desprovisionamento lento de VMs 19, desativação temporária de servidor 4.</li>
+</ul>
+<p>Outras evidências:</p>
+<ul>
+<li><strong>Taxa de falha:</strong> é significativamente maior dentro do intervalo intermitente. O efeito é médio entre &quot;antes&quot; e &quot;dentro&quot; e pequeno entre &quot;dentro&quot; e &quot;depois&quot; (p9).</li>
+<li><strong>Percepção dos respondentes (Tabela V, p10):</strong> eventos 42,9%, dependências 28,6%, configuração 14,3%. Um respondente acrescentou uma causa: &quot;test fixtures from different vendors running different firmware versions&quot; (p10).</li>
+<li><strong>Interpretações da RQ2 (não codificadas):</strong> nos testes de API, dependência de componentes externos (p6); nos testes de gestão de recursos, estado compartilhado (p7).</li>
+</ul>
+<h3>8. Estratégias de mitigação</h3>
+<div class="tbl-wrap"><table><thead><tr><th>Estratégia</th><th>Causas</th><th>Status</th><th>Resultados / custos</th><th>Pág. e citação</th></tr></thead><tbody>
+<tr><td><em>Recheck</em> (reexecutar o job)</td><td>todas</td><td>observada na prática</td><td>A intermitência desperdiçou 1.156 dias, em média 0,93 h por build intermitente. A intermitência entre projetos desperdiça mais (p&lt;0,001, efeito pequeno). Há risco de mascarar bugs.</td><td>p9, p11: &quot;people just kept blindly rechecking until they got lucky&quot;</td></tr>
+<tr><td>Ajustes na CI: limitar concorrência, aumentar swap, desativar serviço</td><td>configuração</td><td>observada (bug reports e revisões); não avaliada</td><td>—</td><td>p9: &quot;limiting thread concurrency in CI environments&quot;</td></tr>
+<tr><td>Monitoramento compartilhado (OpenSearch) e ferramentas antigas (<em>bisect</em> de dependências, análise bayesiana de logs)</td><td>geral</td><td>observada</td><td>As ferramentas foram abandonadas por falta de manutenção.</td><td>p10–p11: &quot;tools require maintenance and attention to their outputs&quot;</td></tr>
+<tr><td>Validar dependências automaticamente; trocar o <em>&quot;recheck and wait&quot;</em> por intervenção precoce; classificar automaticamente por causa</td><td>dependências / geral</td><td>apenas recomendada</td><td>—</td><td>p13: &quot;shift from a &#x27;recheck and wait&#x27; paradigm to early intervention&quot;</td></tr>
+<tr><td>Isolar testes unitários reutilizados (injeção de dependência, mocks, stubs)</td><td>recursos compartilhados</td><td>apenas recomendada</td><td><em>Trade-off</em>: testes menos realistas</td><td>p13</td></tr>
+<tr><td>Padronizar a configuração e o ambiente de CI (contêineres); centralizar o rastreamento; promover colaboração entre equipes</td><td>configuração / socio-técnica</td><td>apenas recomendada</td><td>—</td><td>p13: &quot;Encouraging containerization or standardized testing environments across projects&quot;</td></tr>
+</tbody></table></div>
+<h3>9. Limitações relatadas pelos autores (p11–p12)</h3>
+<ul>
+<li><strong>Classificação errada por coleta insuficiente:</strong> mitigada com ≥200 execuções por job.</li>
+<li><strong>Escopo de teste:</strong> inferido a partir de rótulos nos nomes.</li>
+<li><strong>RQ3 baseada em saturação:</strong> não houve classificação completa nem amostra aleatória.</li>
+<li><strong>Codificação manual:</strong> não foi validada caso a caso e não distingue inconsistência comportamental real.</li>
+<li><strong>Viés de frequência de execução</strong> por escopo de teste.</li>
+<li><strong>Ecossistema único:</strong> houve validação parcial no Zuul, com 757 revisões em 6 projetos.</li>
+<li><strong>Retenção de logs:</strong> limitou os resultados a 3.369 builds (p5).</li>
+</ul>
+<h3>10. Observações para a síntese</h3>
+<ul>
+<li>Traz uma perspectiva de <strong>ecossistema</strong>: jobs de CI compartilhados propagam a intermitência entre projetos.</li>
+<li>As causas predominantes são <strong>eventos de infraestrutura/CI, dependências e configuração</strong>, não a lógica do teste. Isso contrasta com as taxonomias clássicas.</li>
+<li>Quantifica o custo do <em>recheck</em>, mas nenhuma estratégia é avaliada.</li>
+<li>O rótulo &quot;race conditions in CI&quot; (p2, p8) cobre eventos transitórios em sentido amplo. Não deve ser equiparado a condições de corrida no código.</li>
+</ul>
+    </section>
+    
+    <section id="doc-5" class="card">
+      <div class="group-tag">PRIORIDADE 2 — Arguição</div>
+      <div class="card-title">5. Parry et al. (2022) — Slide 6 (Observada) + Survey</div>
+      <h2>032 — Parry et al. (2022): survey sobre a experiência de desenvolvedores com testes intermitentes</h2>
+<h3>1. Referência</h3>
+<ul>
+<li>Parry, O.; Kapfhammer, G. M.; Hilton, M.; McMinn, P. (2022). <em>Surveying the Developer Experience of Flaky Tests</em>. ICSE-SEIP &#x27;22, p. 253–262. DOI: 10.1145/3510457.3513037 (consta nas p1–p2).</li>
+<li>Versão lida: <em>Accepted Version</em> (versão do autor) depositada no White Rose Research Online (p1 = folha de rosto; o artigo começa na p2). Título e autores conferem.</li>
+</ul>
+<h3>2. Decisão na leitura completa</h3>
+<p><strong>Incluído — IN1 e IN2</strong> (IN2 como práticas relatadas). Survey com 170 respostas e análise de 38 threads do StackOverflow sobre definição, impactos, causas e ações. A CI aparece explicitamente nos resultados:</p>
+<ul>
+<li>o maior impacto percebido é &quot;flaky tests hinder continuous integration&quot;;</li>
+<li>uma das causas é a diferença de ambiente entre máquina local e CI;</li>
+<li>a ação mais frequente é reexecutar o build.</li>
+</ul>
+<p>O contexto de CI é parcial: os dados não vêm de pipelines.</p>
+<h3>3. Avaliação de qualidade</h3>
+<div class="tbl-wrap"><table><thead><tr><th>QA</th><th>Nota</th><th>Justificativa</th></tr></thead><tbody>
+<tr><td>QA1</td><td>1</td><td>Quatro RQs explícitas (p3).</td></tr>
+<tr><td>QA2</td><td>1</td><td>As 11 questões, a consulta ao SO, os critérios e a análise estão descritos; há pacote de replicação (p3–p5).</td></tr>
+<tr><td>QA3</td><td>0,5</td><td>Perfil por experiência e linguagens (p5–p6); organização, tipos de teste e sistemas de CI não caracterizados.</td></tr>
+<tr><td>QA4</td><td>1</td><td>A Tabela 2 (médias e ranks) e os temas com citações sustentam as conclusões.</td></tr>
+<tr><td>QA5</td><td>1</td><td>Seção 2.4 cobre replicabilidade, construto, validade interna e externa (p5).</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>4,5</strong></td><td></td></tr>
+</tbody></table></div>
+<h3>4. Contexto</h3>
+<ul>
+<li>Desenvolvedores sem organização específica, recrutados via Twitter, LinkedIn e Sheffield Digital (p3).</li>
+<li>Linguagens mais citadas: JavaScript, Python e Java (p6). Pouco menos da metade tem 13 anos ou mais de experiência (p5–p6).</li>
+<li>Sistema de CI: não relatado. A CI aparece em SQ4.5, SQ6t2 e SQ7.2. Tipos de teste: não relatado (há menção a UI/Selenium, p8).</li>
+</ul>
+<h3>5. Definição adotada</h3>
+<ul>
+<li>&quot;Test cases that pass and fail without changes to the code under test are known as flaky.&quot; (p2).</li>
+<li>93,5% concordaram com a definição (p6); alguns a estendem ao ambiente, por exemplo testes &quot;that only fail in a CI environment&quot; (p6).</li>
+</ul>
+<h3>6. Método e amostra</h3>
+<ul>
+<li>Survey com questões fechadas (Likert de 4 pontos, pontuado de 0 a 3) e abertas: 170 respostas (p5).</li>
+<li>Busca no StackOverflow com <code>flaky test hasaccepted:yes</code>: 169 threads encontradas, 38 incluídas (p5–p6).</li>
+<li>Análise numérica (médias, ranks por subpopulação) e temática indutiva colaborativa (p5).</li>
+</ul>
+<h3>7. Causas identificadas</h3>
+<p>Médias de frequência relatada (0 = nunca, 3 = frequentemente; Tabela 2, p7):</p>
+<ul>
+<li><strong>Setup/teardown</strong> 1,69 (1º). &quot;improper setup and teardown is the most frequent cause of flaky tests&quot; (p6).</li>
+<li><strong>Rede</strong> 1,44 (2º).</li>
+<li><strong>Desconhecida</strong> 1,32 (3º): &quot;the causes of many flaky tests go undiagnosed by developers&quot; (p6).</li>
+<li>Espera assíncrona 1,30; concorrência 1,12; data/hora 1,06; recursos 0,89; coleções não ordenadas 0,73; aleatoriedade 0,69; ponto flutuante 0,48 (p7).</li>
+</ul>
+<p>Temas de causas adicionais (SQ6, p8):</p>
+<ul>
+<li>Artefato externo (o mais prevalente).</li>
+<li><strong>Diferenças entre ambiente local e CI</strong>: &quot;environmental differences in local vs CI like different Java Virtual Machine (JVM) defaults&quot; e &quot;Almost all the responses in this theme made reference to CI.&quot; (p8).</li>
+<li>Problemas na máquina hospedeira, dados de teste, esgotamento de recursos, diferenças de SO, VMs/containers (Vagrant, Docker), UI, conversão de dados e timeouts (p8).</li>
+</ul>
+<p>Temas do StackOverflow (p8–p9), em ordem de prevalência: timing de UI (o mais comum), erro de lógica, estado compartilhado, desconhecida, setup/teardown, biblioteca externa, vazamento de recursos e mock inadequado.</p>
+<h3>8. Estratégias de mitigação</h3>
+<p><strong>Observadas ou relatadas na prática</strong>, sem avaliação de eficácia. Médias de frequência (Tabela 2, p7):</p>
+<ul>
+<li><strong>Reexecutar o build</strong> 2,67 (1º): &quot;The most common action as scored by all participants was to simply re-run the failing build&quot; (p9).</li>
+<li><strong>Reparar</strong> 2,41 (2º); documentar e adiar 1,62; nenhuma ação 1,19; deletar 0,94; marcar skip/xfail 0,93; marcar para rerun automático 0,79; <strong>quarentena</strong> 0,77 (8º, a menos usada) (p7).</li>
+<li>Quem enfrenta testes intermitentes ao menos mensalmente tende mais a não agir e menos a reparar (p9). Custo: &quot;We haven&#x27;t got the time to address them all.&quot; (p7).</li>
+</ul>
+<p>Outras ações relatadas (SQ8, p9): alertar o responsável, reordenar testes, reparar o recurso compartilhado, reescrever o código sob teste.</p>
+<p>Correções no StackOverflow, cada uma ligada a uma causa (p9):</p>
+<ul>
+<li>corrigir a lógica (erro de lógica);</li>
+<li><strong>esperar por uma condição</strong> em vez de atraso fixo (timing de UI);</li>
+<li>adicionar mock (mock inadequado e timing);</li>
+<li>atualizar ou ajustar biblioteca externa (bug em biblioteca);</li>
+<li>corrigir setup/teardown;</li>
+<li>isolar estado compartilhado.</li>
+</ul>
+<p>Recomendações dos autores, <strong>apenas recomendadas</strong> (Tabela 3, p10):</p>
+<ul>
+<li>R1: considerar o ambiente, &quot;particularly when going from a local environment to CI&quot;.</li>
+<li>R4: cuidado com setup/teardown.</li>
+<li>R6: &quot;repair flaky tests as soon as possible after identifying them&quot;.</li>
+</ul>
+<h3>9. Limitações relatadas</h3>
+<ul>
+<li>Não foi possível verificar se os participantes eram de fato desenvolvedores (p5).</li>
+<li>Sem generalização além da população do survey (p5).</li>
+<li>A análise temática é difícil de replicar (p5).</li>
+<li>O viés de autorrelato foi mitigado com o StackOverflow (p5).</li>
+</ul>
+<h3>10. Observações para a síntese</h3>
+<ul>
+<li>A frequência percebida de causas diverge de estudos baseados em commits: assincronia e concorrência ficam apenas em 4º e 5º (p2, p10). Há tensão metodológica a discutir na síntese.</li>
+<li>Evidência direta de que a <strong>diferença entre ambiente local e CI</strong> é uma causa reconhecida por desenvolvedores.</li>
+<li>Quantifica a preferência por rerun em vez de quarentena e skip, o que complementa 017 (custo do rerun).</li>
+<li>O par causa e correção do StackOverflow liga causas específicas a estratégias de reparo, útil para a tabela de síntese.</li>
+</ul>
+    </section>
+    
+    <section id="doc-6" class="card">
+      <div class="group-tag">PRIORIDADE 2 — Arguição</div>
+      <div class="card-title">6. Leinen et al. (2024) — Contraponto CPU (25% vs 34%)</div>
+      <h2>166 — Leinen, Perathoner e Pretschner (2024): limites de CPU e intermitência em testes de UI no macOS</h2>
+<h3>1. Referência</h3>
+<ul>
+<li>Leinen, F.; Perathoner, A.; Pretschner, A. (2024). <em>On the Impact of Hitting System Resource Limits on Test Flakiness</em>. In: <strong>2024 IEEE/ACM International Flaky Tests Workshop (FTW &#x27;24)</strong>, Lisboa, 14/04/2024. ACM, p. 14–19.</li>
+<li>DOI: 10.1145/3643656.3643898.</li>
+<li>Versão lida: PDF da editora, ACM (<code>textos-completos/166.pdf</code>; texto extraído em <code>166.txt</code>). Artigo curto de 6 páginas (p1).</li>
+<li>Autores da Technical University of Munich (p1).</li>
+<li>Dados, <em>GitHub action</em> e scripts de análise publicados (notas de rodapé 2–4, p2).</li>
+</ul>
+<h3>2. Decisão na leitura completa</h3>
+<p><strong>Incluído — IN1 (caso limítrofe quanto ao contexto de CI).</strong> Inclusão confirmada pelo aluno em 22/11/2026, por analogia com Silva et al. (2024).</p>
+<ul>
+<li><strong>Contexto de CI — leitura a favor da inclusão:</strong> os dados foram coletados na infraestrutura de CI do GitHub, em <em>workflows</em> (pipelines de CI) executados em <em>runners</em> hospedados: &quot;To emulate the &quot;real-world&quot; continuous integration (CI) processes as closely as possible, we opt for using GitHub&#x27;s CI infrastructure&quot; (p2); &quot;we fork each repository and add a workflow that starts our GitHub action [...] and then execute all UI tests in the repository 30 times. These test executions are performed on a GitHub hosted runner with 3 CPU cores&quot; (p3). A regra estrita aceita &quot;dados coletados em CI&quot; e &quot;serviços de CI&quot;. A escolha do macOS também é motivada pelo custo de servidores de build em CI (nota 1, p1). &quot;Continuous Integration&quot; está nas palavras-chave (p1).</li>
+<li><strong>Contexto de CI — leitura a favor da exclusão:</strong> o serviço de CI foi usado como bancada experimental. As execuções são reexecuções artificiais (30 por teste) em <em>forks</em>, e não o processo de CI real dos projetos. Os próprios autores tratam a medição no CI real como trabalho futuro: &quot;This could be further enhanced by measuring the resource usage within the actual CI processes&quot; (p5). Não há questão de pesquisa específica sobre CI (RQ1 e RQ2 tratam de limites de CPU, p1–p2).</li>
+<li><strong>Avaliação:</strong> a coleta ocorreu de fato em um serviço de CI, o que distingue o estudo de Kim et al. (2026), que rodou em cluster HPC, e de Habchi et al. (2022), que cita CI só na introdução. Por isso a inclusão parece a leitura mais fiel à regra, mas a decisão cabe ao aluno.</li>
+<li><strong>Causas (IN1):</strong> caracteriza um fator de ambiente (tempo no limite de CPU) e classifica manualmente as causas-raiz dos 23 testes intermitentes (p3).</li>
+<li><strong>Estratégias (IN2):</strong> não atende. Nenhuma estratégia de mitigação é aplicada ou avaliada. A ferramenta de medição de recursos não é mitigação.</li>
+<li><strong>EX3:</strong> não se aplica, porque o estudo relata causas.</li>
+</ul>
+<p><strong>Fragilidades da evidência (consideradas na síntese, não na seleção):</strong></p>
+<ul>
+<li>Amostra pequena: 23 testes intermitentes de 5 projetos (p3, p5).</li>
+<li>Resultados contraditórios entre RQ1 e RQ2 (p5).</li>
+<li>A ferramenta de medição consome CPU (média de 14,2%) e pode interferir nos próprios dados (p2).</li>
+<li>Artigo de workshop, curto.</li>
+</ul>
+<h3>3. Contexto</h3>
+<ul>
+<li>20 projetos de código aberto para macOS, em Swift, com testes de UI em XCTest (p3, Tabela 1).</li>
+<li>Total de 232 casos de teste de UI (p1, p3).</li>
+<li>Execução em <em>runners</em> hospedados do GitHub Actions com 3 núcleos de CPU (p3).</li>
+<li>Projetos selecionados via SourceGraph em maio de 2023: 236 repositórios retornados, 20 mantidos após filtro manual (p3).</li>
+</ul>
+<h3>4. Definição adotada</h3>
+<p>&quot;Flaky tests, which are tests that fail non-deterministically and independently of changes to the test or the system under test (SuT)&quot; (p1). Na prática, um teste é intermitente se apresenta mais de um veredito nas 30 execuções (entropia dos vereditos <em>H_r(T)</em> &gt; 0, seguindo Kowalczyk et al.) (p3).</p>
+<h3>5. Método e amostra</h3>
+<p>Estudo empírico quantitativo com reexecução e medição de recursos:</p>
+<ul>
+<li><em>GitHub action</em> derivada da <code>workflow-telemetry-action</code>, modificada para amostrar CPU, RAM, disco e rede 10 vezes por segundo e salvar em JSON (p2).</li>
+<li>Cada teste foi executado 30 vezes; sete testes têm menos de 30 execuções registradas (p3).</li>
+<li>Em projetos com 10 ou mais testes, os autores procuraram <em>commits</em> que corrigiam intermitência. Em dois projetos (Maccy e clocker), usaram a versão anterior ao <em>commit</em> de correção (p3).</li>
+<li>Métrica: fração do tempo de execução com CPU a 100% (<em>l_CPU</em>) (p3).</li>
+<li>Comparações com teste de Mann-Whitney U (p4).</li>
+<li>Classificação manual das causas-raiz dos testes intermitentes segundo a taxonomia de testes de UI de Romano et al. (p3).</li>
+<li>Apenas CPU foi analisada. RAM, disco e rede foram registrados, mas excluídos por falta de dados conclusivos (p5).</li>
+</ul>
+<h3>6. Causas identificadas</h3>
+<p><strong>Ambiente e infraestrutura (limites de CPU):</strong></p>
+<ul>
+<li>RQ1: execuções de testes intermitentes passam, em média, 29% do tempo no limite de CPU, contra 9% nas execuções de testes não intermitentes (Mann-Whitney U, p = 5,2·10⁻⁷⁷): &quot;executions of flaky tests spent relative to their execution time significantly more time in CPU limits than executions of non-flaky tests&quot; (p4).</li>
+<li>RQ2, contrário à hipótese: entre os testes intermitentes, execuções que falham passam menos tempo no limite de CPU (média de 0,25) que as que passam (0,34), com p = 1,8·10⁻⁹: &quot;failed test executions of flaky tests spent relatively less time in CPU limits than passed ones&quot; (p4).</li>
+<li>Os autores advertem que o resultado da RQ1 pode não ser causal e talvez reflita o tamanho dos testes: &quot;the findings of RQ1 might result from a correlation between reaching CPU limits and the flakiness of the tests, mediated by the hidden state of the test&#x27;s size&quot; (p5).</li>
+<li>Conclusão dos autores: &quot;These findings offer contradictory results towards our hypothesis that reaching CPU resource limits during test execution promotes timing-related flakiness&quot; (p5).</li>
+</ul>
+<p><strong>Causas-raiz dos 23 testes intermitentes (classificação manual, taxonomia de Romano et al.)</strong> (p3):</p>
+<ul>
+<li><em>Environment</em> (10 testes; ambiente): <em>Platform Issue</em> (6) e <em>Layout Difference</em> (4).</li>
+<li><em>Test Runner API Issue</em> (13 testes; código de teste): <em>DOM Selector Issue</em> (7) e <em>Incorrect Test Runner Interaction</em> (6).</li>
+<li>Citação: &quot;We identify Environment and Test Runner API Issue as the most common root causes. In our dataset, 10 flaky tests result from Environment, split between Platform Issue (6 tests) and Layout Difference (4 tests). An additional 13 flaky tests result from Test Runner API Issue, split between DOM Selector Issue (7 tests) and Incorrect Test Runner Interaction (6 tests)&quot; (p3).</li>
+<li>O artigo não descreve o procedimento dessa classificação (número de avaliadores, concordância).</li>
+</ul>
+<h3>7. Estratégias de mitigação</h3>
+<p>Nenhuma estratégia é aplicada nem avaliada.</p>
+<ul>
+<li>O artigo não faz recomendação explícita de mitigação. Ele apenas sugere, como motivação, que servidores de build mais fracos e baratos (caso do macOS) podem favorecer a intermitência (p1), mas os resultados não sustentam essa conclusão de forma inequívoca (p5).</li>
+<li>A <em>GitHub action</em> de medição é apresentada como ferramenta de pesquisa &quot;to aid researchers and practitioners in studying the influence of resource limits on test flakiness in their systems&quot; (p2), não como mitigação.</li>
+</ul>
+<h3>8. Limitações</h3>
+<p>Declaradas pelos autores na seção 4.5 (p5):</p>
+<ul>
+<li>Conjunto de dados pequeno (232 testes, 23 intermitentes). Mais execuções do mesmo teste não aumentam a generalização.</li>
+<li>Classificação binária (intermitente ou não). A reexecução pode deixar de identificar testes intermitentes.</li>
+<li>Amostragem a cada 100 ms pode perder picos de uso.</li>
+<li>A ferramenta pode interferir na execução. Os autores argumentam que outros processos também geram esse ruído em servidores de CI.</li>
+</ul>
+<p>Observações adicionais:</p>
+<ul>
+<li>Apenas macOS, Swift e testes de UI; somente CPU.</li>
+<li>Execuções em <em>forks</em>, fora do CI real dos projetos (p5).</li>
+<li>A sobrecarga da ferramenta (média de 14,2% de CPU, máximo de 54,4%, p2) é relevante num estudo que mede justamente o tempo com CPU a 100%.</li>
+</ul>
+<h3>9. Observações</h3>
+<ul>
+<li>O estudo complica a narrativa de que a falta de recursos computacionais causa intermitência em CI. Ele encontra associação (RQ1), mas não relação no nível da execução (RQ2). É útil para a síntese como evidência de que limites de recursos não explicam, sozinhos, as falhas.</li>
+<li>As causas-raiz classificadas se dividem entre ambiente (10) e código de teste (13), coerente com estudos de testes de UI.</li>
+<li>Não confundir com Leinen et al. (2026, IEEE TSE, seq. 110) nem com Leinen et al. (2024, ICST), sobre custo de testes intermitentes em CI.</li>
+</ul>
+    </section>
+    
+    <section id="doc-7" class="card">
+      <div class="group-tag">PRIORIDADE 3 — Demais avaliadas + SAP</div>
+      <div class="card-title">7. Henderson et al. (2023) — Google (Avaliada)</div>
+      <h2>039 — Henderson et al. (2023), <em>Flake Aware Culprit Finding</em></h2>
+<h3>1. Referência</h3>
+<ul>
+<li><strong>Autores:</strong> Tim A. D. Henderson, Bobby Dorward, Eric Nickell, Collin Johnston, Avi Kondareddy (Google LLC).</li>
+<li><strong>Ano / veículo:</strong> 2023, IEEE International Conference on Software Testing, Verification and Validation (ICST).</li>
+<li><strong>DOI:</strong> 10.1109/icst57152.2023.00041 (registro da triagem; o arquivo traz apenas &quot;©2023 IEEE, DOI TBA&quot;, p1).</li>
+<li><strong>Versão lida:</strong> versão hospedada pelos autores (<code>textos-completos/039.txt</code>, 12 p.). Título e autores conferem com o estudo esperado. A paginação é a do arquivo, não necessariamente a dos anais.</li>
+</ul>
+<h3>2. Decisão na leitura completa</h3>
+<p><strong>Incluído — IN2.</strong> O estudo propõe e avalia empiricamente, no CI da Google (TAP), um algoritmo que contém o efeito de falhas intermitentes na busca do commit culpado e o compara com bisseção com reexecuções de <em>deflaking</em>, em 13.600 quebras. Não atende IN1, porque não caracteriza causas. É um caso limítrofe com EX2, pois o objeto é <em>culprit finding</em>; mantive a inclusão porque o tratamento da intermitência é a contribuição central (título, modelo e RQ5).</p>
+<h3>3. Avaliação de qualidade</h3>
+<div class="tbl-wrap"><table><thead><tr><th>Item</th><th>Nota</th><th>Justificativa</th></tr></thead><tbody>
+<tr><td>QA1</td><td>1</td><td>RQ1–RQ5 explícitas (p7).</td></tr>
+<tr><td>QA2</td><td>0,5</td><td>Algoritmos, verificação e testes estatísticos estão detalhados (p3–p7), mas não se explica como o subconjunto de 13.600 itens foi extraído dos 144.130, e a estimativa de ˆft é descrita de forma vaga. Os dados não são públicos (p7).</td></tr>
+<tr><td>QA3</td><td>1</td><td>Descreve TAP, monorepo, <em>milestones</em>, seleção por dependência de build e tipo de teste (máquina única, &lt; 15 min; p2). As linguagens não são relatadas.</td></tr>
+<tr><td>QA4</td><td>1</td><td>Resultados com testes não paramétricos e correção para comparações múltiplas (α = 10⁻⁶; p7, p9).</td></tr>
+<tr><td>QA5</td><td>0,5</td><td>Não há seção de ameaças à validade; há apenas ressalvas pontuais (p2 nota 2, p7, p9).</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>4/5</strong></td><td></td></tr>
+</tbody></table></div>
+<h3>4. Contexto</h3>
+<ul>
+<li><strong>Organização:</strong> Google (industrial, monorepo Piper).</li>
+<li><strong>CI:</strong> TAP (<em>Test Automation Platform</em>), que executa testes somente em versões <em>milestone</em>, com builds feitos por uma versão interna do Bazel (p2).</li>
+<li><strong>Amostra:</strong> 13.600 quebras de teste (p7), extraídas de 144.130 conclusões verificadas em 60 dias (p7).</li>
+<li><strong>Tipos de teste:</strong> testes executáveis numa só máquina e em menos de 15 min (p2).</li>
+<li><strong>Linguagens:</strong> não relatado.</li>
+<li><strong>Como o CI é abordado:</strong> é o próprio ambiente do problema: &quot;a Continuous Integration system needs to locate buggy commits. Locating them is complicated by flaky tests&quot; (p1).</li>
+</ul>
+<h3>5. Definição de teste intermitente adotada</h3>
+<p>&quot;A flaky test is one that passes or fails non-deterministically with no changes to the code of either the test or the system under test.&quot; (p2). Os autores adotam uma visão conservadora: &quot;we consider all tests to be at least slightly flaky&quot; (p2).</p>
+<h3>6. Método e amostra</h3>
+<p>Estudo empírico quantitativo com dados de produção. Foram comparadas 10 variantes: Bisect(k) com k = 1, 2, 4, 6 e 8 reexecuções e cinco variantes de FACF (p8–p9). O ground truth foi obtido por um verificador automático baseado em reexecuções extensas (C = 0,99999999 e no mínimo 8 reexecuções), com amostragem aleatória de 1% das conclusões e da primeira conclusão de cada culpado (p6–p7). As métricas são acurácia (proporção de acertos) e custo (número de execuções), avaliados com Cochran&#x27;s Q, Friedman, McNemar e Wilcoxon (p7).</p>
+<h3>7. Causas identificadas</h3>
+<p>O estudo não caracteriza causas. Há apenas menções incidentais:</p>
+<ul>
+<li><strong>Ambiente/infraestrutura (máquina, vizinho ruidoso):</strong> &quot;resource exhaustion due to a noisy neighbor resulting in a test exceeding its time limit&quot; (p2). Aparece como exemplo, sem dados.</li>
+<li><strong>Mudanças de código que alteram a intermitência:</strong> &quot;a single change to the code can completely change the flakiness characteristics of a test in unpredictable ways&quot; (p2).</li>
+<li><strong>Dependência de tempo/ambiente</strong>, usada como critério para invalidar conclusões: &quot;the test failure may be time or environment dependent&quot; (p6).</li>
+<li><strong>Rede compartilhada em CI multimáquina</strong> (não avaliado): &quot;network resources may be shared across tests&quot; (p2, nota 2).</li>
+<li><strong>Magnitude do problema (efeito, não causa):</strong> &quot;Approximately 60% of the items had a culprit version and 40% did not (as these were caused by a flaky failure)&quot; (p8). Por intervalo único, há cerca de duas vezes mais intervalos intermitentes que não intermitentes (p8). Intervalos intermitentes têm em média 8 testes falhando, contra 224 nos não intermitentes (p9).</li>
+</ul>
+<h3>8. Estratégias de mitigação</h3>
+<p>1. <strong>FACF (busca binária ruidosa bayesiana, com taxa de flakiness ˆft)</strong></p>
+<ul>
+<li><strong>Status:</strong> avaliada no estudo.</li>
+<li><strong>Causas tratadas:</strong> nenhuma causa específica; contém o efeito de qualquer falha intermitente na localização do culpado.</li>
+<li><strong>Resultados:</strong> &quot;All versions of FACF were more accurate overall than all versions of Bisect&quot; (p9), com p &lt; 10⁻¹². Quando há culpado, a diferença é pequena: Bisect(1) ≈ 96,1% e FACF(all) ≈ 97,5% (p9). FACF(all) foi a segunda variante mais barata, atrás de Bisect(1) (p9).</li>
+<li><strong>Custos:</strong> as variantes FACF têm muitos <em>outliers</em> de custo (p9).</li>
+</ul>
+<p>2. <strong>Reexecuções de <em>deflaking</em> na bisseção (Bisect(k))</strong></p>
+<ul>
+<li><strong>Status:</strong> avaliada (baseline) e também observada na prática no TAP (Fig. 1, p1).</li>
+<li><strong>Resultado:</strong> &quot;when using k-reruns to deflake the search accuracy plateaus while build cost continues to increase linearly&quot; (p2).</li>
+</ul>
+<p>3. <strong>Priors informados</strong> (distância no grafo de build e probabilidade histórica de quebra real)</p>
+<ul>
+<li><strong>Status:</strong> avaliada.</li>
+<li><strong>Resultado:</strong> &quot;while FACF(priors) does not improve accuracy it does improve efficiency&quot; (p9). Testes intermitentes recebem reexecuções primeiro em sn (p6).</li>
+</ul>
+<p>4. <strong>Piso de taxa de flakiness (FACF(fr=.1))</strong></p>
+<ul>
+<li><strong>Status:</strong> avaliada.</li>
+<li><strong>Resultado:</strong> segunda variante mais acurada (p9).</li>
+</ul>
+<p>5. <strong>Limiares heurísticos de informação</strong></p>
+<ul>
+<li><strong>Status:</strong> avaliada.</li>
+<li><strong>Resultado:</strong> &quot;had no significant effect on cost nor did it show any improvement accuracy&quot; (p9).</li>
+</ul>
+<p>6. <strong>Não buscar culpado para testes muito intermitentes / podar intervalos pela taxa prévia</strong></p>
+<ul>
+<li><strong>Status:</strong> apenas recomendada.</li>
+<li><strong>Evidência:</strong> &quot;An organization may control their cost by not culprit finding tests which are more than (for instance) 50% flaky&quot; (p9). &quot;99% of real culprit ranges have targets below a flake rate of 75%&quot; (p9).</li>
+</ul>
+<p>7. <strong>Verificação contínua de conclusões por reexecuções extensas</strong></p>
+<ul>
+<li><strong>Status:</strong> observada na prática (sistema em produção, p6).</li>
+<li><strong>Custos:</strong> é cara; por isso só se verifica 1% das conclusões mais a primeira de cada culpado (p6–p7).</li>
+</ul>
+<h3>9. Limitações relatadas pelos autores</h3>
+<p>Não há seção específica. As ressalvas são pontuais:</p>
+<ul>
+<li>Os dados não podem ser publicados: &quot;we are unable to make the dataset public&quot; (p7).</li>
+<li>A avaliação se limita ao TAP: o algoritmo também roda em outro CI, mas &quot;we will not present an empirical evaluation&quot; (p2, nota 2).</li>
+<li>Não foi definido limite superior de flakiness no experimento (p9).</li>
+<li>O benefício dos limiares heurísticos não foi validado &quot;in the Google environment&quot; (p9).</li>
+<li>Na produção, não se sabe <em>a priori</em> se a quebra foi intermitente (p9).</li>
+</ul>
+<h3>10. Observações para a síntese</h3>
+<ul>
+<li>É o único estudo deste lote que trata a <strong>contenção do efeito</strong> da intermitência na triagem pós-submissão (localizar o commit culpado), e não o teste em si.</li>
+<li>Mostra quantitativamente o <strong>limite das reexecuções</strong> como estratégia: a acurácia estabiliza enquanto o custo cresce linearmente.</li>
+<li>Dá evidência industrial de que cerca de <strong>40% das quebras investigadas no CI eram intermitentes</strong> (p8), um dado útil para motivar a contenção.</li>
+<li>Não contribui para a pergunta sobre <strong>causas</strong>.</li>
+</ul>
+    </section>
+    
+    <section id="doc-8" class="card">
+      <div class="group-tag">PRIORIDADE 3 — Demais avaliadas + SAP</div>
+      <div class="card-title">8. Hashemi et al. (2026) — GitHub Actions (Avaliada)</div>
+      <h2>098 — Extração (leitura completa)</h2>
+<p>Citações em inglês transcritas de <code>textos-completos/098.txt</code>; espaços perdidos na extração do PDF foram restaurados. &quot;pN&quot; = página no <code>.txt</code>.</p>
+<h3>1. Referência</h3>
+<ul>
+<li><strong>Autores (como impressos):</strong> Negar Hashemi, Amjed Tahir, August Shi, Shawn Rasheed, Rachel Blagojevic.</li>
+<li><strong>Ano/título:</strong> 2026. <em>A Systematic Evaluation of Environmental Flakiness in JavaScript Tests</em>.</li>
+<li><strong>Veículo:</strong> ICST 2026 (IEEE International Conference on Software Testing, Verification and Validation). DOI (metadados OpenAlex, não impresso no texto lido): 10.1109/icst69053.2026.00025.</li>
+<li><strong>Versão lida:</strong> arXiv:2602.19098v1 (22 fev. 2026), p1. O texto não identifica o veículo; título e autores conferem com o estudo esperado.</li>
+</ul>
+<h3>2. Decisão na leitura completa</h3>
+<p><strong>Incluído — IN1 + IN2.</strong> Estudo empírico primário que executa testes de 116 projetos JavaScript no GitHub Actions CI, classifica causas de <em>flakiness</em> ambiental (SO, Node.js, navegador) e propõe e avalia uma estratégia de contenção (<code>js-env-sanitizer</code>) cujo objetivo explícito é permitir que builds de CI continuem. Nenhum critério de exclusão se aplica (versão revisada por pares: ICST 2026).</p>
+<h3>3. Avaliação de qualidade</h3>
+<div class="tbl-wrap"><table><thead><tr><th>Item</th><th>Nota</th><th>Justificativa</th></tr></thead><tbody>
+<tr><td>QA1</td><td>1</td><td>RQ1–RQ3 explícitas (prevalência, causas, mitigação), p1.</td></tr>
+<tr><td>QA2</td><td>1</td><td>Seleção do conjunto de dados, matriz do workflow (9 configurações × 10 repetições), análise manual por dois autores e pacote de replicação (p3–p4, p9).</td></tr>
+<tr><td>QA3</td><td>1</td><td>Projetos, <em>frameworks</em> (Jest, Mocha, Vitest), versões de SO, Node.js e navegador e GitHub Actions descritos (Tabelas I–II, p3–p4).</td></tr>
+<tr><td>QA4</td><td>0,5</td><td>Os achados se apoiam em tabelas, mas há contagens inconsistentes: 15 vs. 17 projetos com problemas de navegador (p6 vs. Tabela III), &quot;28 flaky tests&quot; vs. 28 projetos (p2) e 56+12 projetos analisados vs. 66 com falhas (p4). A avaliação da ferramenta cobre só 7 projetos.</td></tr>
+<tr><td>QA5</td><td>0,5</td><td>Ameaças apenas de generalização e de construto (p9); limitações da avaliação da ferramenta são descritas na metodologia (p8), mas não discutidas como ameaças.</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>4,0</strong></td><td></td></tr>
+</tbody></table></div>
+<h3>4. Contexto</h3>
+<ul>
+<li><strong>Origem:</strong> código aberto (GitHub). Conjunto final de 116 projetos: 100 dos mais populares e 16 adicionais com testes entre navegadores (p3).</li>
+<li><strong>Linguagem:</strong> JavaScript/Node.js; <em>frameworks</em> Jest, Mocha e Vitest, entre outros (p3).</li>
+<li><strong>Tipos de teste:</strong> testes das suítes dos projetos, incluindo testes de navegador/ponta a ponta (Karma, Playwright, Cypress etc., p3).</li>
+<li><strong>Sistema de CI:</strong> GitHub Actions, com matriz de SO (Ubuntu 24.04, macOS 14, Windows Server 2022) × Node.js 18/20/22 e navegadores pré-instalados (p3–p4).</li>
+<li><strong>Como a CI é tratada:</strong> a CI é tanto o ambiente do experimento quanto o alvo da mitigação (&quot;allowing CI builds to continue/succeed&quot;, p1).</li>
+</ul>
+<h3>5. Definição de teste intermitente adotada</h3>
+<ul>
+<li>&quot;Flaky tests are tests whose outcomes alternate between pass and fail without any changes to the code.&quot; (p1)</li>
+<li>Teste intermitente ambiental: &quot;tests that fail in one environment but pass in others (with other variables in control, including code)&quot; (p2). Os autores observam que essas falhas &quot;may be consistently tied to a specific environment or occur intermittently&quot; (p2).</li>
+</ul>
+<h3>6. Método e amostra</h3>
+<ul>
+<li><strong>Seleção:</strong> 245 projetos mais estrelados → 170 com testes/Node.js → 100 executáveis; mais 16 projetos de navegador (total de 116) (p3).</li>
+<li><strong>Execução:</strong> cada projeto foi rodado em 9 configurações, cada uma repetida 10 vezes, num total de 90 execuções (p3).</li>
+<li><strong>Análise:</strong> dois autores examinaram cada falha de forma independente; um terceiro resolveu divergências em 12 projetos (p4).</li>
+<li><strong>Avaliação da ferramenta:</strong> 15 projetos candidatos → 7 avaliados (p8–p9).</li>
+</ul>
+<h3>7. Causas identificadas</h3>
+<p>Prevalência: 65 projetos dependentes de ambiente entre os 116 (39 no nível do projeto, 28 com testes ambientais), com 1.355 testes dependentes de ambiente (p4). Números da Tabela III (p5):</p>
+<div class="tbl-wrap"><table><thead><tr><th>Causa</th><th>Números</th><th>Pág.</th><th>Citação</th></tr></thead><tbody>
+<tr><td>Dependência de SO</td><td>28 projetos (21 no nível do projeto, 7 no nível de teste); falhas no Windows em 22 de 26 projetos, macOS 8, Ubuntu 2</td><td>p5</td><td>&quot;fail when run on a specific OS due to differences in file system behavior (e.g., case sensitivity in file paths), line endings, shell command compatibility, or platform-specific dependencies&quot;</td></tr>
+<tr><td>Versão do Node.js</td><td>5 (Tabela III: 3 + 2); o texto cita 4 projetos</td><td>p5–p6</td><td>&quot;typically caused by breaking changes in the API, deprecated APIs, stricter error handling, or differences in built-in module implementations&quot;</td></tr>
+<tr><td>Navegador (inclui navegador × SO)</td><td>17 na Tabela III (8 + 9); o texto diz 15; maioria no macOS (8 projetos)</td><td>p6</td><td>&quot;typically caused by differences in browser engine behaviour, missing binaries, or variations in how browser APIs behave across platforms&quot;</td></tr>
+<tr><td>Combinação SO × Node.js</td><td>16 projetos (8 + 8); Windows 13, macOS 8, Ubuntu 5</td><td>p7</td><td>&quot;a test may pass under most conditions but fail only on a specific OS with a particular version of Node.js&quot;</td></tr>
+<tr><td>Não ambiental (por exemplo, espera assíncrona e <em>timeout</em>)</td><td>5 projetos</td><td>p4</td><td>&quot;intermittently fails with the error: Timeout - Async function did not complete within 10000ms&quot;</td></tr>
+</tbody></table></div>
+<p>Exemplos (p5–p7): <code>;</code> e caminhos com <code>\</code> no Windows, <code>TZ=</code> inline, Firefox ausente no macOS, <em>glob</em> no <code>cmd.exe</code>.</p>
+<h3>8. Estratégias de mitigação</h3>
+<p>1. <strong><code>js-env-sanitizer</code>: pular e reportar testes conforme o ambiente (quarentena por anotação).</strong></p>
+<ul>
+<li><strong>Descrição:</strong> tags em <em>docblock</em> (<code>@skipOnOs</code>, <code>@skipOnNodeVersion</code>, <code>@enableOnBrowser</code> etc.) são avaliadas em tempo de execução. O teste é marcado como <em>skipped</em> e o motivo é registrado em log (p7–p8).</li>
+<li><strong>Causas tratadas:</strong> SO, Node.js e navegador.</li>
+<li><strong>Status:</strong> avaliada no estudo.</li>
+<li><strong>Resultados:</strong> &quot;the initially failing tests have all been successfully quarantined and reported as skipped, allowing the CI build to continue without the known test failure&quot; (p9). A verificação manual não encontrou falsos positivos nem falsos negativos (p9).</li>
+<li><strong>Tempo de execução (Tabela V, p10):</strong> em fabric.js caiu de 1020 s para 65 s. Em outros projetos subiu (por exemplo, preact de 68 s para 147 s e iptv de 31 s para 77 s), embora os autores afirmem &quot;no significant difference&quot; para a maioria (p9).</li>
+<li><strong>Custos e <em>trade-offs</em>:</strong> os testes são pulados, não corrigidos. As anotações são manuais e só cobrem Jest, Mocha e Vitest. A integração falhou em insomnia (monorepo) e mongoose (p8).</li>
+</ul>
+<p>2. <strong>Correções no código e na configuração.</strong></p>
+<ul>
+<li><strong>Descrição:</strong> usar <code>cross-env</code>, normalizar caminhos, declarar as versões de Node.js suportadas, evitar asserções sobre mensagens de erro exatas e instalar os binários dos navegadores na CI (p5–p6, p9).</li>
+<li><strong>Causas tratadas:</strong> SO, Node.js e navegador.</li>
+<li><strong>Status:</strong> apenas recomendada.</li>
+<li><strong>Citação:</strong> &quot;making sure the right browser binaries are installed in CI and writing tests that work across different engines reduces surprises&quot; (p9).</li>
+</ul>
+<h3>9. Limitações relatadas pelos autores</h3>
+<ul>
+<li>Generalização limitada aos projetos populares selecionados (p9).</li>
+<li>Análise manual sujeita a viés, mitigada por dupla revisão (p9).</li>
+<li>As versões dos navegadores não puderam ser variadas, pois estão acopladas ao SO (p3).</li>
+<li>Seis projetos foram excluídos da avaliação por usarem <em>frameworks</em> não suportados, e outros dois por problemas de integração (p8).</li>
+</ul>
+<h3>10. Observações para a síntese</h3>
+<ul>
+<li>É o único estudo deste lote que <strong>avalia</strong> uma estratégia de contenção dentro da CI, uma alternativa leve ao <em>rerun</em>.</li>
+<li>A definição inclui falhas <strong>determinísticas por ambiente</strong>, o que estende o conceito clássico de intermitência. Isso deve ser explicitado ao comparar com outros estudos.</li>
+<li>A CI multiplataforma (matriz de SO/runtime) aparece como gatilho de intermitência. O Windows concentra as falhas de SO.</li>
+<li>Há inconsistências numéricas internas (ver QA4); é preferível citar a Tabela III.</li>
+</ul>
+    </section>
+    
+    <section id="doc-9" class="card">
+      <div class="group-tag">PRIORIDADE 3 — Demais avaliadas + SAP</div>
+      <div class="card-title">9. Kumar (2026) — Selenium/K8s (Avaliada)</div>
+      <h2>157 — Kumar (2026): grade Selenium autorreparável em Kubernetes</h2>
+<h3>1. Referência</h3>
+<ul>
+<li>Kumar, S. (2026). <em>Bounded Self-Correction in Distributed Test Infrastructure: A Self-Healing Selenium Grid on Kubernetes</em>. <strong>Journal of Intelligent Decision Making and Information Science</strong>, v. 3, n. 8s, p. 299–310.</li>
+<li>DOI: 10.59543/jidmis.v3.2033.</li>
+<li>Versão lida: PDF da editora (<code>textos-completos/157.pdf</code>). Histórico editorial na p1: recebido em 22/04/2026, revisado em 24/05/2026, aceito em 12/06/2026.</li>
+<li>Autor único, pesquisador independente (p1).</li>
+</ul>
+<h3>2. Decisão na leitura completa</h3>
+<p><strong>Incluído — IN1 e IN2.</strong></p>
+<ul>
+<li><strong>Contexto de CI:</strong> a suíte de regressão roda toda noite, disparada contra o <em>build</em> atual da aplicação: &quot;Test execution is triggered nightly against the current build of the application under test&quot; (p8). As palavras-chave do artigo incluem &quot;continuous integration&quot; (p1).</li>
+<li><strong>Causas (IN1):</strong> falhas de infraestrutura na grade de execução paralela.</li>
+<li><strong>Estratégia (IN2):</strong> contenção por reexecução contra um ambiente reimplantado e recuperação automática de <em>pods</em>, com dados de produção.</li>
+</ul>
+<p><strong>Fragilidades da evidência (consideradas na síntese, não na seleção):</strong></p>
+<ul>
+<li>Os dados são agregados e vêm de &quot;representative production nightly runs&quot; (p9). O número de execuções e o período de coleta não são informados.</li>
+<li>Não há seção de ameaças à validade.</li>
+<li>O periódico tem revisão por pares declarada, mas é pouco conhecido na área.</li>
+</ul>
+<p>Inclusão decisão confirmada pelo aluno em 22/11/2026 (regra estrita de contexto de CI, protocolo v0.3). O aluno decidiu não excluir o estudo por qualidade da evidência, porque o protocolo não tem critério de qualidade; as fragilidades são declaradas no texto do artigo (seção 4.3).</p>
+<h3>3. Contexto</h3>
+<ul>
+<li>Aplicação web (não identificada), com suíte de regressão de 2.400 testes Selenium em navegador (p1, p8).</li>
+<li>Grade de 20 nós em Kubernetes, um navegador por nó (p8).</li>
+<li>Execução noturna e sem supervisão (p8).</li>
+<li>Linhagem de base: um único nó, cerca de 36 h por execução completa e triagem manual de quase uma semana (p1, p8).</li>
+</ul>
+<h3>4. Definição adotada</h3>
+<p>Não há definição formal. O artigo trata como &quot;infrastructural noise&quot; as falhas que não decorrem da aplicação sob teste (p1–p2).</p>
+<h3>5. Método e amostra</h3>
+<p>Relato de implantação em produção, com modelo probabilístico de contaminação e comparação antes e depois:</p>
+<ul>
+<li>Taxas de aprovação por ciclo de reexecução (Tabela 1, p9).</li>
+<li>Tempo total de execução por configuração (Figura 2, p9).</li>
+</ul>
+<p>A fonte dos dados é declarada como &quot;Author&#x27;s primary research data&quot; (p8–p9).</p>
+<h3>6. Causas identificadas</h3>
+<p>Todas as causas são de <strong>ambiente e infraestrutura</strong>:</p>
+<ul>
+<li>Sessão de navegador perdida, falta de memória no nó e elemento da página renderizado depois do esperado pelo teste: &quot;the browser session dropped, the node ran short on memory, a DOM element rendered a half-second later than the test script expected&quot; (p1).</li>
+<li>Paralelismo como multiplicador de falhas de infraestrutura: &quot;Parallelism did not eliminate infrastructural noise. It multiplied the surface on which that noise could appear&quot; (p2).</li>
+<li>Fontes citadas para esse efeito:</li>
+<li>eventos de escalonamento de <em>pods</em>;</li>
+<li>caminhos de rede até o ambiente de teste compartilhado;</li>
+<li>contêineres que se declaram prontos sem atender requisições (p2).</li>
+<li>Antes da implantação, a suíte misturava &quot;genuine application defects with infrastructural flakiness in roughly equal measure at first pass&quot; (p8). É uma afirmação qualitativa, sem contagem.</li>
+</ul>
+<h3>7. Estratégias de mitigação</h3>
+<p>1. <strong>Watchdog com <em>timeout</em> fixo</strong> — <strong>avaliada (indiretamente)</strong>.</p>
+<ul>
+<li>O que faz: verifica a grade a cada 5 min e recria todo <em>pod</em> que não termina em 40 min. Um controle de prontidão (<em>readiness gate</em>) só devolve o <em>pod</em> à grade quando ele de fato atende requisições (p2, p8).</li>
+<li>Causas tratadas: <em>pods</em> travados e contêineres falsamente prontos.</li>
+<li>Resultado: o artigo não isola o efeito do watchdog nos números. Segundo o autor, sem ele um único <em>pod</em> travado impediria a execução noturna sem supervisão (p10).</li>
+</ul>
+<p>2. <strong>Reexecução até convergência contra ambiente reimplantado</strong> (CFC) — <strong>avaliada</strong>.</p>
+<ul>
+<li>O que faz: a cada ciclo, reexecuta só os testes que falharam, contra uma nova implantação da aplicação e da grade, até o conjunto de falhas parar de mudar (p2; seção 4.2).</li>
+<li>Causas tratadas: ruído de infraestrutura em geral (contenção; não diagnostica a causa).</li>
+<li>Resultado: a taxa de aprovação foi de 75% no primeiro ciclo para 91%, 97% e 97,3% no ciclo de convergência (Tabela 1, p9). A convergência ocorre &quot;typically within two to three cycles&quot; (p9).</li>
+<li>Custo: cada ciclo acrescenta tempo de execução, mas o total coube na janela noturna (p9).</li>
+</ul>
+<p>Efeito sobre o processo: a triagem manual de cerca de 36 h foi substituída por uma execução noturna sem intervenção (p9–p10).</p>
+<h3>8. Limitações</h3>
+<ul>
+<li>Não há seção de ameaças à validade.</li>
+<li>Os dados são de um único sistema, não identificado.</li>
+<li>Não se sabe quantas execuções sustentam a Tabela 1.</li>
+<li>A classificação &quot;ruído de infraestrutura&quot; vale por construção (o teste passou numa reexecução), e não por diagnóstico. Um defeito real e intermitente da aplicação também seria classificado como ruído.</li>
+</ul>
+<h3>9. Observações</h3>
+<p>O estudo é coerente com o achado central da revisão: a infraestrutura é a principal fonte de intermitência em CI, e a resposta predominante é a reexecução. É a evidência mais frágil do conjunto, junto com Ahlgren et al. (2021).</p>
+    </section>
+    
+    <section id="doc-10" class="card">
+      <div class="group-tag">PRIORIDADE 3 — Demais avaliadas + SAP</div>
+      <div class="card-title">10. Berndt et al. (2024) — SAP HANA (500 h/dia)</div>
+      <h2>050 — Berndt, Bach e Baltes (2024), <em>Do Test and Environmental Complexity Increase Flakiness? An Empirical Study of SAP HANA</em></h2>
+<h3>1. Referência</h3>
+<ul>
+<li><strong>Autores:</strong> Alexander Berndt (SAP), Thomas Bach (SAP), Sebastian Baltes (University of Bayreuth).</li>
+<li><strong>Ano / veículo:</strong> 2024, <em>18th ACM/IEEE International Symposium on Empirical Software Engineering and Measurement</em> (ESEM &#x27;24), Barcelona.</li>
+<li><strong>DOI:</strong> 10.1145/3674805.3695407 (p1).</li>
+<li><strong>Versão lida:</strong> arXiv:2409.10062v1 (<code>textos-completos/050.txt</code>, 10 p.), com cabeçalho e formatação ESEM &#x27;24. Título e autores conferem.</li>
+</ul>
+<h3>2. Decisão na leitura completa</h3>
+<p><strong>Incluído — IN1.</strong> O estudo caracteriza empiricamente fatores de teste e de ambiente associados à taxa de intermitência. Usa dados de produção do pipeline de CI pré-submissão do SAP HANA e um experimento de reexecuções. As estratégias de mitigação (dividir testes longos, timeout global) são recomendadas ou herdadas de trabalho anterior, sem avaliação neste estudo. Por isso não atende IN2 de forma plena.</p>
+<h3>3. Avaliação de qualidade</h3>
+<div class="tbl-wrap"><table><thead><tr><th>Item</th><th>Nota</th><th>Justificativa</th></tr></thead><tbody>
+<tr><td>QA1</td><td>1</td><td>Objetivo e RQ1/RQ2 explícitos (p1, p3–p4).</td></tr>
+<tr><td>QA2</td><td>1</td><td>Datasets, período, filtros (≥ 50 execuções, percentis 10–90), <em>binning</em>, Pearson e Mann-Whitney descritos (p3–p7).</td></tr>
+<tr><td>QA3</td><td>1</td><td>SAP HANA, C++, cerca de 800 testes de sistema, estágio pré-submissão, cerca de 1000 hosts e Docker (p2, p4).</td></tr>
+<tr><td>QA4</td><td>0,5</td><td>As correlações são reportadas com p-valor. Porém o r é calculado sobre médias de <em>bins</em> (12 <em>bins</em> de tempo), o que tende a inflá-lo, e o indicador de host deriva do próprio tempo de execução. A recomendação de dividir testes não é testada.</td></tr>
+<tr><td>QA5</td><td>1</td><td>Ameaças de construto, internas e externas discutidas (p8–p9).</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>4,5/5</strong></td><td></td></tr>
+</tbody></table></div>
+<h3>4. Contexto</h3>
+<ul>
+<li><strong>Organização:</strong> SAP (industrial), SAP HANA, um SGBD em memória escrito &quot;mainly in C++&quot; (p4).</li>
+<li><strong>Testes:</strong> cerca de 800 testes de sistema do estágio pré-submissão, que respondem por mais de 90% do consumo de recursos desse estágio (p2). Muitos contêm SQL (p2).</li>
+<li><strong>Infraestrutura:</strong> cerca de 1000 hosts físicos heterogêneos. Testes rodam em contêineres Docker e cada mudança é distribuída em mais de cem hosts (p2).</li>
+<li><strong>Dados (Tabela 1, p3):</strong></li>
+<li>PE: 721 testes e 1.528.986 execuções.</li>
+<li>MT: 688 testes e 129.660 execuções.</li>
+<li>Período: 12 semanas.</li>
+<li><strong>Ferramenta de CI:</strong> não nomeada.</li>
+<li><strong>Como o CI é abordado:</strong> central. &quot;Flaky tests [...] impede continuous integration (CI)&quot; (p1). O dataset PE vem &quot;of the SAP HANA CI pipeline&quot; (p1).</li>
+</ul>
+<h3>5. Definição de teste intermitente adotada</h3>
+<p>&quot;we label an execution as flaky if the test failed on a certain version of the code for which it also showed passing results&quot; (p3). A intermitência é tratada como <strong>taxa</strong> R = execuções intermitentes / execuções totais, e não como rótulo binário (p3).</p>
+<h3>6. Método e amostra</h3>
+<p>Estudo de caso industrial correlacional com dois datasets:</p>
+<ul>
+<li><strong>PE (produção):</strong> dados do CI pré-submissão.</li>
+<li><strong>MT (<em>Mass Testing</em>):</strong> 20 repetições por fim de semana até completar 100 por versão do código (p3).</li>
+</ul>
+<p>A análise aplicou Pearson (limiar p ≤ 0,05) a seis características (Tabela 2, p4) e Mann-Whitney U para testes distribuídos (p6). A RQ2 usou só o PE (p6).</p>
+<h3>7. Causas identificadas</h3>
+<p>Trata-se de fatores correlacionados, não de causas-raiz.</p>
+<ul>
+<li><strong>Tempo médio de execução do teste:</strong> é o fator mais forte. rPE = 0,74 (p = 0,0063) e rMT = 0,79 (p = 0,0022) (p5). Trecho: &quot;There exists a significant positive correlation between average test execution time and flakiness rate in both datasets&quot; (p5).</li>
+<li><strong>Host mais lento (desempenho do host):</strong> rPE = 0,74, p = 4,45×10⁻¹³ (p7). Trecho: &quot;the flakiness rate increases when the computational performance of the execution host decreases&quot; (p7).</li>
+<li><strong>Eventos externos que interrompem a execução (por exemplo, queda de rede):</strong> apenas hipótese explicativa. &quot;for tests requiring a network connection, the rate of flaky failures due to network outages grows with the time&quot; (p8).</li>
+<li><strong>Recursos requeridos (CPU/memória):</strong> resultado inconclusivo (p5).</li>
+<li>Memória: rPE = 0,47 (p = 0,05) e rMT = −0,14 (p = 0,6).</li>
+<li>CPU: rPE = 0,69 (p = 0,03) e rMT = −0,13 (p = 0,6).</li>
+<li>Os autores supõem correlação espúria (p8).</li>
+<li><strong>Testes distribuídos:</strong> cerca de 6% dos testes. Contra a hipótese, foram <strong>menos</strong> intermitentes no PE (p = 5,23×10⁻¹³) e sem diferença significativa no MT (p = 0,97) (p6).</li>
+<li><strong>Async wait (caso individual):</strong> um teste distribuído &quot;faced an async wait issue leading to flaky failures&quot;, com taxa de 17,1% no MT (p6).</li>
+<li><strong>Carga do sistema (testes por hora):</strong> sem correlação, r = 0,08 e p = 0,91 (p8).</li>
+</ul>
+<h3>8. Estratégias de mitigação</h3>
+<p>1. <strong>Reexecução de testes que falham</strong></p>
+<ul>
+<li><strong>Status:</strong> observada na prática.</li>
+<li><strong>Causas tratadas:</strong> qualquer causa (contenção).</li>
+<li><strong>Custos:</strong> &quot;500 hours of computing time daily are dedicated to restarts caused by flaky failures&quot; (p2), referente ao pré-submissão da linha principal.</li>
+</ul>
+<p>2. <strong>Dividir testes de longa duração</strong></p>
+<ul>
+<li><strong>Status:</strong> apenas recomendada.</li>
+<li><strong>Causas tratadas:</strong> tempo de execução longo e escopo amplo.</li>
+<li><strong>Evidência:</strong> &quot;splitting long-running tests can be an important measure for practitioners to cope with test flakiness&quot; (p1). A divisão também estreitaria o escopo das reexecuções (p8).</li>
+<li><strong>Trade-off:</strong> &quot;potential test setup overhead of test splits&quot; (p1).</li>
+</ul>
+<p>3. <strong>Timeout estático global de 2 h por execução</strong></p>
+<ul>
+<li><strong>Status:</strong> observada na prática; motivada por estudo anterior dos autores e já ativa durante a coleta (p8).</li>
+<li><strong>Causas tratadas:</strong> timeouts em hosts heterogêneos.</li>
+<li><strong>Evidência:</strong> &quot;the introduction of a global static timeout value of 2 hours for each test execution&quot; (p8).</li>
+</ul>
+<p>4. <strong>Balanceamento de carga entre hosts</strong></p>
+<ul>
+<li><strong>Status:</strong> interpretação de praticantes, não avaliada.</li>
+<li><strong>Evidência:</strong> a ausência de correlação com a carga &quot;might indicate that the load-balancing of SAP HANA successfully distributes tests&quot; (p8).</li>
+</ul>
+<p>5. <strong>Correção do teste com async wait</strong></p>
+<ul>
+<li><strong>Status:</strong> observada; corrigido por um desenvolvedor durante o período (p6).</li>
+<li><strong>Resultado:</strong> removido esse teste, a média de flakiness dos distribuídos no MT cai de 0,8 para 0,4 (p6).</li>
+</ul>
+<h3>9. Limitações relatadas pelos autores</h3>
+<ul>
+<li>Rótulos de recursos podem estar superdimensionados (&quot;over-sized&quot;) (p8).</li>
+<li>A carga foi medida como testes por hora, sem considerar tamanho ou escopo, e o intervalo de 1 h pode ocultar picos (p9).</li>
+<li>Há possíveis variáveis de confusão; o uso de dois datasets mitiga em parte (p9).</li>
+<li>Os resultados se restringem ao SAP HANA (p9).</li>
+</ul>
+<h3>10. Observações para a síntese</h3>
+<ul>
+<li>Trata <strong>ambiente e infraestrutura de CI</strong> como fonte de intermitência e adota a visão de que todo teste é intermitente em algum grau (p3).</li>
+<li>Contraria hipóteses comuns: <strong>carga não correlaciona</strong> com a intermitência e <strong>testes distribuídos são menos intermitentes</strong>. Isso serve para discutir divergências na síntese.</li>
+<li>Quantifica o <strong>custo das reexecuções</strong> em CI industrial (500 h/dia).</li>
+<li>A recomendação de dividir testes é inferência, não estratégia avaliada; a síntese deve classificá-la como &quot;recomendada&quot;.</li>
+</ul>
+    </section>
+    
+    <section id="doc-11" class="card">
+      <div class="group-tag">BÔNUS — Protocolo</div>
+      <div class="card-title">11. Protocolo da Revisão Sistemática</div>
+      <h2>Protocolo da revisão sistemática — versão 0.3 (rascunho)</h2>
+<blockquote><strong>Status:</strong> rascunho preparado com apoio de IA em 22/11/2026 para avaliação do aluno. Nenhuma decisão aqui é definitiva até ser revisada e aceita pelo aluno. Os desvios em relação às orientações da disciplina estão listados na seção 10.</blockquote>
+<h3>1. Questão de pesquisa</h3>
+<p><strong>QP:</strong> Quais causas e estratégias de mitigação de testes intermitentes (<em>flaky tests</em>) no contexto de integração contínua são relatadas em estudos empíricos?</p>
+<p>Subquestões de extração (de [tema-do-tcc.md](../tema-do-tcc.md)):</p>
+<ul>
+<li><strong>QP1:</strong> Quais causas de intermitência são identificadas pelos estudos?</li>
+<li><strong>QP2:</strong> Quais estratégias são utilizadas ou propostas para essas causas?</li>
+<li><strong>QP3:</strong> Que evidências de avaliação, resultados e limitações acompanham cada estratégia?</li>
+</ul>
+<h3>2. PICOC</h3>
+<div class="tbl-wrap"><table><thead><tr><th>Elemento</th><th>Definição</th></tr></thead><tbody>
+<tr><td>População</td><td>Testes automatizados de software executados em integração contínua (CI)</td></tr>
+<tr><td>Intervenção</td><td>Identificação de causas e estratégias de mitigação (correção, prevenção, contenção/gestão)</td></tr>
+<tr><td>Comparação</td><td>Não se aplica</td></tr>
+<tr><td>Resultado (<em>Outcome</em>)</td><td>Causas relatadas; estratégias e evidências de sua efetividade</td></tr>
+<tr><td>Contexto</td><td>Projetos de código aberto e industriais; estudos empíricos revisados por pares</td></tr>
+</tbody></table></div>
+<h3>3. Fontes e estratégia de busca</h3>
+<ul>
+<li><strong>Fonte:</strong> Scopus, via Scopus Search API (<code>https://api.elsevier.com/content/search/scopus</code>, visão STANDARD), com chave de API do aluno. Executada em <strong>22/11/2026</strong>: 89 registros. Registros completos em [dados/busca-scopus-2026-11-22.json](dados/busca-scopus-2026-11-22.json). A chave não é armazenada no repositório.</li>
+<li>A visão STANDARD não retorna resumos. Os resumos usados na triagem foram obtidos no OpenAlex pelo DOI ou pelo título de cada registro.</li>
+<li><strong>Histórico (v0.1–v0.2):</strong> antes do acesso à Scopus, uma busca equivalente foi executada no OpenAlex (156 registros; [dados/busca-openalex-2026-11-22.json](dados/busca-openalex-2026-11-22.json), triagem em [dados/triagem-titulo-resumo.csv](dados/triagem-titulo-resumo.csv)). Na v0.3, por decisão do aluno, a revisão passou a usar apenas a Scopus, a base indicada pela disciplina. Dos 89 registros da Scopus, 75 já haviam sido triados no OpenAlex com os mesmos critérios, e essas decisões foram reaproveitadas; os 14 restantes foram triados na v0.3. Registros que só aparecem no OpenAlex não fazem parte da revisão.</li>
+</ul>
+<p><strong>String executada na Scopus:</strong></p>
+<pre><code>
+TITLE-ABS-KEY ( ( &quot;flaky test*&quot; OR &quot;test flakiness&quot; OR &quot;flaky build*&quot; OR &quot;intermittent test*&quot; OR &quot;non-deterministic test*&quot; OR &quot;nondeterministic test*&quot; ) AND ( &quot;continuous integration&quot; OR &quot;CI&quot; ) )
+</code></pre>
+<p>Sem filtros de ano, área ou idioma na busca (seguindo a orientação de não limitar por área ou ano — [Perguntas &amp; Respostas, p. 1](../materiais/PerguntasRespostasDicas-2026.pdf)). O tipo de publicação é tratado nos critérios. Não há critério de idioma: o critério EX6 (idioma diferente de inglês ou português) foi removido na v0.3, seguindo a orientação de não excluir estudos apenas pelo idioma (Parte 3, p. 20). Ele não havia excluído nenhum registro da Scopus.</p>
+<h3>4. Critérios de seleção</h3>
+<p>Um estudo é <strong>incluído</strong> se atende a IN1 <strong>ou</strong> IN2 e a nenhum critério de exclusão.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Código</th><th>Critério</th></tr></thead><tbody>
+<tr><td>IN1</td><td>Estudo primário empírico que identifica ou caracteriza causas (fontes, fatores ou categorias de causa raiz) de testes intermitentes em contexto de CI.</td></tr>
+<tr><td>IN2</td><td>Estudo primário empírico que aplica ou avalia estratégia de mitigação (correção, prevenção ou contenção/gestão) de testes intermitentes em contexto de CI.</td></tr>
+<tr><td>EX1</td><td>Fora do tema (não trata de testes intermitentes de software).</td></tr>
+<tr><td>EX2</td><td>Testes intermitentes apenas periféricos a outro objeto (seleção/priorização de testes, CI ou automação em geral).</td></tr>
+<tr><td>EX3</td><td>Não relata causas nem estratégias de mitigação (foco exclusivo em detecção/predição/classificação, prevalência, impacto ou custo).</td></tr>
+<tr><td>EX4</td><td>Não é estudo primário empírico (revisão, mapeamento, proposta conceitual ou sem avaliação empírica, opinião).</td></tr>
+<tr><td>EX5</td><td>Não publicado em periódico ou conferência com revisão por pares (preprint, tese, dissertação, conjunto de dados, software, relatório técnico).</td></tr>
+<tr><td>DUP</td><td>Duplicata ou versão preliminar de estudo já presente (mantida a versão mais completa).</td></tr>
+</tbody></table></div>
+<p>&quot;Contexto de CI&quot; (regra estrita, confirmada pelo aluno na v0.3) significa que os dados foram coletados em CI, a estratégia foi aplicada ou avaliada em um <em>pipeline</em> de CI (<em>builds</em>, serviços de CI, testes pré/pós-<em>merge</em>, execuções disparadas por <em>build</em>), ou o estudo tem questão de pesquisa específica sobre CI. Estudos que citam a CI apenas como motivação ou implicação não atendem. Por isso, Silva et al. (2024) é incluído (RQ3 sobre custo de CI) e Kim et al. (2026) é excluído, embora os dois usem <em>clusters</em> próprios. O acesso aberto <strong>não</strong> é critério; estudos cujo texto completo não pôde ser obtido são registrados como &quot;não recuperados&quot; e permanecem pendentes, não excluídos.</p>
+<h3>5. Avaliação de qualidade</h3>
+<p>Não realizada. A disciplina dispensa essa fase no TCC (Parte 3, p. 23). Uma pontuação QA1–QA5 chegou a ser atribuída na versão 0.1, mas foi descartada na versão 0.2 (22/11/2026) por decisão do aluno: os níveis de pontuação não tinham regra explícita e a nota não tinha uso definido na síntese. As seções de QA nas fichas de extração são registro histórico e não são usadas.</p>
+<h3>6. Formulário de extração</h3>
+<p>Referência e versão lida; decisão e critérios; contexto (organização/OSS, linguagens, tipos de teste, sistema de CI, escala); definição de teste intermitente; método e amostra; causas (com página e trecho); estratégias de mitigação (descrição, causas tratadas, situação — avaliada / observada na prática / apenas recomendada —, resultados, custos, página e trecho); limitações; observações. Fichas em [extracao/](extracao/).</p>
+<h3>7. Síntese</h3>
+<p>Síntese qualitativa por agrupamento temático (<em>thematic synthesis</em>): causas agrupadas em categorias recorrentes; estratégias agrupadas por tipo (prevenção/correção, contenção, infraestrutura, processo/organização); matriz causa × estratégia × evidência. Contagens referem-se a estudos, não a testes, salvo indicação.</p>
+<h3>8. Execução registrada</h3>
+<div class="tbl-wrap"><table><thead><tr><th>Etapa</th><th>Registros</th></tr></thead><tbody>
+<tr><td>Identificados (Scopus, 22/11/2026)</td><td>89</td></tr>
+<tr><td>Duplicatas removidas</td><td>3</td></tr>
+<tr><td>Triados por título e resumo</td><td>86</td></tr>
+<tr><td>Excluídos na triagem</td><td>58 (EX1: 2; EX2: 24; EX3: 24; EX4: 8)</td></tr>
+<tr><td>Selecionados para texto completo</td><td>28</td></tr>
+<tr><td>Textos completos não recuperados</td><td>14 (ver [extracao/README.md](extracao/README.md))</td></tr>
+<tr><td>Avaliados na leitura completa</td><td>14 (excluídos: 2)</td></tr>
+<tr><td>Incluídos</td><td>12</td></tr>
+</tbody></table></div>
+<p>Decisões registro a registro: [dados/triagem-scopus.csv](dados/triagem-scopus.csv). A coluna <code>ficha</code> aponta para a ficha de extração em [extracao/](extracao/).</p>
+<h3>9. Recuperação dos textos completos</h3>
+<p>Recuperação por vias de acesso aberto (editora, arXiv, repositórios institucionais, páginas dos autores) e, para três estudos, por download feito pelo aluno, em 22/11/2026. Quando lida uma versão de autor/preprint de estudo publicado, isso é indicado na ficha; as páginas citadas referem-se à versão lida. PDFs ficam em <code>textos-completos/</code> (ignorado pelo Git).</p>
+<h3>10. Desvios e pendências</h3>
+<p>1. <strong>Fonte única (Scopus).</strong> Segue a orientação da disciplina; IEEE Xplore e ACM DL ficam como possível extensão.</p>
+<p>2. <strong>StArt não utilizada.</strong> Não é um desvio: na aula de 02/10/2026 ([00:02:30]) foi dito que seu uso não é obrigatório, apenas recomendado. A triagem e a seleção foram registradas em CSV ([dados/triagem-scopus.csv](dados/triagem-scopus.csv)), com decisão e justificativa por registro.</p>
+<p>3. <strong>Triagem e extração com apoio de IA</strong>, sem segundo revisor humano até o momento — o aluno deve revisar todas as decisões.</p>
+<p>4. <strong>Snowballing</strong> não realizado, seguindo a orientação da disciplina de não usá-lo no TCC (Parte 3, p. 22). Não é um desvio; fica registrado como possível extensão.</p>
+<p>5. <strong>Textos completos não recuperados</strong> (14) devem ser obtidos via CAFe/UFSCar e avaliados. Os PDFs de Leinen et al. (2024), Lampel et al. (2021) e da versão publicada de Ahmad et al. (2021) foram obtidos pelo aluno em 22/11/2026.</p>
+    </section>
+    
+</body>
+</html>
